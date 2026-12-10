@@ -1,68 +1,57 @@
-# Fondements mathématiques — v0.1
+# Fondements mathématiques — v0.2.0
 
-## 1. Problème étudié
+## 1. Factorisation avec pivotement
 
-On cherche \(x\in\mathbb{R}^n\) tel que
-
-\[
-Ax=b,
-\]
-
-où \(A\in\mathbb{R}^{n\times n}\) et \(b\in\mathbb{R}^n\).
-
-## 2. Élimination de Gauss
-
-À l'étape \(k\), on choisit un pivot dans la colonne \(k\), parmi les lignes \(k,\ldots,n\). Le pivot partiel choisit
+On construit une permutation `P`, une matrice triangulaire inférieure unitaire `L` et une matrice triangulaire supérieure `U` telles que
 
 \[
-p=\operatorname*{arg\,max}_{i\geq k}|a_{ik}|.
+PA=LU.
 \]
 
-On échange les lignes \(k\) et \(p\), puis pour chaque \(i>k\), on calcule
+À l'étape `k`, le pivot partiel choisit
 
 \[
-m_{ik}=\frac{a_{ik}}{a_{kk}},
+p=\operatorname*{arg\,max}_{i=k,\ldots,n-1}|u_{ik}|.
 \]
 
-et on effectue
+On échange les lignes `k` et `p` de `U`, les indices correspondants de la permutation, ainsi que les coefficients déjà calculés dans les colonnes précédentes de `L`.
+
+Pour chaque ligne `i>k`, le multiplicateur est
 
 \[
-L_i\leftarrow L_i-m_{ik}L_k.
+\ell_{ik}=u_{ik}/u_{kk}.
 \]
 
-La matrice devient triangulaire supérieure. On résout ensuite par substitution arrière :
+On effectue `U[i,:] <- U[i,:] - ell_ik U[k,:]` et on stocke `ell_ik` dans `L[i,k]`.
+
+## 2. Convention de permutation
+
+`permutation[i]` est l'indice de la ligne originale placée à la ligne courante `i`. Donc `(Pb)[i] = b[permutation[i]]` et `PA=LU`.
+
+## 3. Résolution
+
+À partir de `PA=LU`, on a `LUx=Pb`. On résout successivement
 
 \[
-x_i=\frac{b_i-\sum_{j=i+1}^{n}u_{ij}x_j}{u_{ii}}.
+Ly=Pb,\qquad Ux=y.
 \]
 
-## 3. Pourquoi le pivot partiel ?
+La factorisation coûte `O(n^3)`, puis chaque nouveau second membre coûte `O(n^2)`. C'est avantageux quand plusieurs vecteurs `b` partagent la même matrice `A`.
 
-Un pivot nul empêche la division. Un pivot très petit peut amplifier les erreurs d'arrondi. Le pivot partiel choisit le coefficient de plus grande valeur absolue dans la partie restante de la colonne.
+## 4. Déterminant
 
-Cela améliore généralement le comportement numérique, sans garantir une précision parfaite pour tout problème.
-
-## 4. Résidu
-
-Après calcul, on mesure
+Puisque `det(L)=1`, `det(P) det(A)=det(U)`. Ainsi
 
 \[
-r=Ax-b,\qquad \|r\|_2=
-\sqrt{\sum_{i=1}^{n}(Ax-b)_i^2}.
+\det(A)=\det(P)\prod_{i=1}^n u_{ii}.
 \]
 
-Un petit résidu indique que la solution calculée satisfait bien les équations au sens direct. Il ne garantit pas à lui seul que l'erreur sur \(x\) soit petite : le conditionnement de \(A\) intervient également.
+Le signe de `det(P)` est `(-1)^s`, où `s` est le nombre d'inversions de la permutation.
 
-## 5. Complexité
+## 5. Vérification et limites
 
-L'élimination demande environ \(n^3/3\) opérations arithmétiques dominantes, donc une complexité en temps \(O(n^3)\). La matrice de travail utilise \(O(n^2)\) mémoire.
+On peut contrôler la factorisation avec `R=PA-LU`, puis mesurer le résidu `r=Ax-b`. Un faible résidu ne garantit pas une faible erreur sur la solution si `A` est mal conditionnée.
 
-## 6. Limites de la version 0.1
+Complexités : factorisation `O(n^3)`, substitutions `O(n^2)`, déterminant après factorisation `O(n)`, mémoire `O(n^2)`.
 
-- Le seuil de pivot est absolu ; il dépend donc de l'échelle des coefficients.
-- Les nombres flottants sont soumis aux erreurs d'arrondi.
-- Les matrices creuses ne sont pas optimisées.
-- Il n'y a pas encore de calcul de conditionnement.
-- Les grandes matrices sont lentes avec les listes Python.
-
-Ces limites constituent des pistes de recherche et d'amélioration.
+Le seuil de pivot actuel est absolu et ne tient pas compte de l'échelle de la matrice. Les prochaines versions étudieront les seuils relatifs, le conditionnement et le raffinement itératif.

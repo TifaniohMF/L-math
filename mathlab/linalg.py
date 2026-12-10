@@ -1,127 +1,98 @@
-"""Algèbre linéaire élémentaire sans dépendance externe.
-
-Les matrices sont représentées par des listes de listes de nombres.
-Cette représentation favorise la lisibilité pédagogique, pas les performances.
-"""
+"""Algèbre linéaire élémentaire de MathLab."""
 from .errors import DimensionError, SingularMatrixError
 
-
 def _validate_matrix(A, name="A"):
-    if not isinstance(A, (list, tuple)) or len(A) == 0:
-        raise DimensionError("{} doit être une matrice non vide".format(name))
-    if not isinstance(A[0], (list, tuple)) or len(A[0]) == 0:
-        raise DimensionError("{} doit contenir au moins une colonne".format(name))
-    cols = len(A[0])
+    if not isinstance(A, (list, tuple)) or not A: raise DimensionError("{} doit être non vide".format(name))
+    if not isinstance(A[0], (list, tuple)) or not A[0]: raise DimensionError("{} doit avoir des colonnes".format(name))
+    cols=len(A[0])
     for row in A:
-        if not isinstance(row, (list, tuple)) or len(row) != cols:
-            raise DimensionError("{} doit être rectangulaire".format(name))
-        for value in row:
-            if not isinstance(value, (int, float)):
-                raise TypeError("Les coefficients doivent être numériques")
-    return len(A), cols
+        if not isinstance(row,(list,tuple)) or len(row)!=cols: raise DimensionError("{} doit être rectangulaire".format(name))
+        if any(not isinstance(v,(int,float)) for v in row): raise TypeError("Coefficients numériques requis")
+    return len(A),cols
 
+def _square(A,b=None):
+    n,m=_validate_matrix(A)
+    if n!=m: raise DimensionError("A doit être carrée")
+    if b is not None and len(b)!=n: raise DimensionError("Dimension de b incompatible")
+    return n
 
-def add_matrices(A, B):
-    """Retourne A+B."""
-    rows_a, cols_a = _validate_matrix(A, "A")
-    rows_b, cols_b = _validate_matrix(B, "B")
-    if (rows_a, cols_a) != (rows_b, cols_b):
-        raise DimensionError("A et B doivent avoir les mêmes dimensions")
-    return [
-        [float(A[i][j]) + float(B[i][j]) for j in range(cols_a)]
-        for i in range(rows_a)
-    ]
+def add_matrices(A,B):
+    ra,ca=_validate_matrix(A,"A"); rb,cb=_validate_matrix(B,"B")
+    if (ra,ca)!=(rb,cb): raise DimensionError("Dimensions incompatibles")
+    return [[float(A[i][j])+float(B[i][j]) for j in range(ca)] for i in range(ra)]
 
+def matrix_multiply(A,B):
+    ra,ca=_validate_matrix(A,"A"); rb,cb=_validate_matrix(B,"B")
+    if ca!=rb: raise DimensionError("Dimensions incompatibles")
+    return [[sum(float(A[i][k])*float(B[k][j]) for k in range(ca)) for j in range(cb)] for i in range(ra)]
 
-def matrix_multiply(A, B):
-    """Retourne le produit matriciel AB."""
-    rows_a, cols_a = _validate_matrix(A, "A")
-    rows_b, cols_b = _validate_matrix(B, "B")
-    if cols_a != rows_b:
-        raise DimensionError("Le nombre de colonnes de A doit égaler les lignes de B")
-    return [
-        [
-            sum(float(A[i][k]) * float(B[k][j]) for k in range(cols_a))
-            for j in range(cols_b)
-        ]
-        for i in range(rows_a)
-    ]
+def matvec(A,x):
+    r,c=_validate_matrix(A)
+    if len(x)!=c: raise DimensionError("Longueur de vecteur incompatible")
+    return [sum(float(A[i][j])*float(x[j]) for j in range(c)) for i in range(r)]
 
+def vector_norm2(x): return sum(float(v)**2 for v in x)**0.5
 
-def matvec(A, x):
-    """Calcule le produit matrice-vecteur Ax."""
-    rows, cols = _validate_matrix(A)
-    if len(x) != cols:
-        raise DimensionError("La longueur du vecteur doit égaler le nombre de colonnes")
-    return [
-        sum(float(A[i][j]) * float(x[j]) for j in range(cols))
-        for i in range(rows)
-    ]
+def residual_norm(A,x,b):
+    Ax=matvec(A,x)
+    if len(Ax)!=len(b): raise DimensionError("Dimensions incompatibles")
+    return vector_norm2([Ax[i]-float(b[i]) for i in range(len(b))])
 
-
-def vector_norm2(x):
-    """Norme euclidienne ||x||_2."""
-    return sum(float(value) ** 2 for value in x) ** 0.5
-
-
-def residual_norm(A, x, b):
-    """Calcule ||Ax-b||_2."""
-    Ax = matvec(A, x)
-    if len(Ax) != len(b):
-        raise DimensionError("A et b ont des dimensions incompatibles")
-    return vector_norm2([Ax[i] - float(b[i]) for i in range(len(b))])
-
-
-def solve(A, b, tol=1e-12):
-    """Résout Ax=b par élimination de Gauss avec pivot partiel.
-
-    Args:
-        A: matrice carrée.
-        b: second membre.
-        tol: seuil absolu de pivot (à interpréter selon l'échelle du problème).
-
-    Returns:
-        Liste représentant la solution.
-
-    Raises:
-        DimensionError: si les dimensions ne conviennent pas.
-        SingularMatrixError: si un pivot est inférieur ou égal au seuil.
-    """
-    n, m = _validate_matrix(A)
-    if n != m:
-        raise DimensionError("La matrice A doit être carrée")
-    if len(b) != n:
-        raise DimensionError("Le vecteur b doit avoir {} composantes".format(n))
-    if tol < 0:
-        raise ValueError("tol doit être positif ou nul")
-
-    # Copie de travail : les données fournies par l'appelant restent intactes.
-    M = [[float(value) for value in row] for row in A]
-    rhs = [float(value) for value in b]
-
+def solve(A,b,tol=1e-12):
+    """Résout Ax=b par élimination de Gauss avec pivotement partiel."""
+    n=_square(A,b)
+    if tol<0: raise ValueError("tol doit être positif ou nul")
+    M=[[float(v) for v in row] for row in A]; rhs=[float(v) for v in b]
     for k in range(n):
-        pivot_row = max(range(k, n), key=lambda i: abs(M[i][k]))
-        pivot_value = abs(M[pivot_row][k])
-        if pivot_value <= tol:
-            raise SingularMatrixError(
-                "Pivot trop petit à l'étape {} : {}".format(k, pivot_value)
-            )
-
-        if pivot_row != k:
-            M[k], M[pivot_row] = M[pivot_row], M[k]
-            rhs[k], rhs[pivot_row] = rhs[pivot_row], rhs[k]
-
-        for i in range(k + 1, n):
-            factor = M[i][k] / M[k][k]
-            M[i][k] = 0.0
-            for j in range(k + 1, n):
-                M[i][j] -= factor * M[k][j]
-            rhs[i] -= factor * rhs[k]
-
-    x = [0.0] * n
-    for i in range(n - 1, -1, -1):
-        remainder = rhs[i] - sum(M[i][j] * x[j] for j in range(i + 1, n))
-        if abs(M[i][i]) <= tol:
-            raise SingularMatrixError("Pivot nul pendant la substitution arrière")
-        x[i] = remainder / M[i][i]
+        p=max(range(k,n),key=lambda i:abs(M[i][k]))
+        if abs(M[p][k])<=tol: raise SingularMatrixError("Pivot trop petit")
+        if p!=k: M[k],M[p]=M[p],M[k]; rhs[k],rhs[p]=rhs[p],rhs[k]
+        for i in range(k+1,n):
+            q=M[i][k]/M[k][k]; M[i][k]=0.0
+            for j in range(k+1,n): M[i][j]-=q*M[k][j]
+            rhs[i]-=q*rhs[k]
+    x=[0.0]*n
+    for i in range(n-1,-1,-1):
+        if abs(M[i][i])<=tol: raise SingularMatrixError("Pivot nul")
+        x[i]=(rhs[i]-sum(M[i][j]*x[j] for j in range(i+1,n)))/M[i][i]
     return x
+
+def lu_factor(A,tol=1e-12):
+    """Retourne L,U,p tels que P*A=L*U; p[i] désigne la ligne originale."""
+    n=_square(A)
+    if tol<0: raise ValueError("tol doit être positif ou nul")
+    U=[[float(v) for v in row] for row in A]; L=[[0.0]*n for _ in range(n)]; p=list(range(n))
+    for i in range(n): L[i][i]=1.0
+    for k in range(n):
+        pivot=max(range(k,n),key=lambda i:abs(U[i][k]))
+        if abs(U[pivot][k])<=tol: raise SingularMatrixError("Pivot trop petit")
+        if pivot!=k:
+            U[k],U[pivot]=U[pivot],U[k]; p[k],p[pivot]=p[pivot],p[k]
+            for j in range(k): L[k][j],L[pivot][j]=L[pivot][j],L[k][j]
+        for i in range(k+1,n):
+            q=U[i][k]/U[k][k]; L[i][k]=q; U[i][k]=0.0
+            for j in range(k+1,n): U[i][j]-=q*U[k][j]
+    return L,U,p
+
+def lu_solve(L,U,permutation,b,tol=1e-12):
+    """Résout Ax=b depuis PA=LU; la factorisation peut être réutilisée."""
+    n,m=_validate_matrix(L,"L"); nu,mu=_validate_matrix(U,"U")
+    if n!=m or nu!=mu or n!=nu or len(b)!=n or len(permutation)!=n: raise DimensionError("Dimensions incompatibles")
+    if sorted(permutation)!=list(range(n)): raise DimensionError("Permutation invalide")
+    if tol<0: raise ValueError("tol doit être positif ou nul")
+    pb=[float(b[permutation[i]]) for i in range(n)]; y=[0.0]*n
+    for i in range(n):
+        if abs(L[i][i])<=tol: raise SingularMatrixError("Diagonale de L trop petite")
+        y[i]=(pb[i]-sum(L[i][j]*y[j] for j in range(i)))/L[i][i]
+    x=[0.0]*n
+    for i in range(n-1,-1,-1):
+        if abs(U[i][i])<=tol: raise SingularMatrixError("Diagonale de U trop petite")
+        x[i]=(y[i]-sum(U[i][j]*x[j] for j in range(i+1,n)))/U[i][i]
+    return x
+
+def determinant(A,tol=1e-12):
+    """Calcule det(A) par LU et parité de la permutation."""
+    L,U,p=lu_factor(A,tol); inv=sum(1 for i in range(len(p)) for j in range(i+1,len(p)) if p[i]>p[j])
+    d=-1.0 if inv%2 else 1.0
+    for i in range(len(U)): d*=U[i][i]
+    return d
