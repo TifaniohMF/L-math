@@ -2,34 +2,30 @@
 
 Laboratoire open source de calcul mathématique et scientifique.
 
-**Version 0.2.0 : factorisation LU avec pivotement partiel.**
+**Version 0.3.0 — méthodes spectrales.**
 
-Fonctionnalités : opérations matricielles, élimination de Gauss, factorisation `PA=LU`, résolution par LU, réutilisation d'une factorisation, déterminant, CLI, tests et benchmark.
+Fonctionnalités : algèbre matricielle, Gauss, factorisation `PA=LU`, résolution et déterminant, méthode de la puissance, itération inverse décalée, quotient de Rayleigh, résidu propre, CLI, tests et benchmarks.
 
-Python 3.8+, bibliothèque standard uniquement. Compatible Linux, Ubuntu et Termux si Python est disponible.
+Python 3.8+ ; bibliothèque standard uniquement ; conçu pour Linux, Ubuntu et Termux.
 
-## Tester et utiliser
+## Installation et validation
 
 ```bash
 python -m unittest discover -s tests -v
 python -m mathlab demo
-python -m mathlab lu examples/system_3x3.json
-python -m mathlab solve examples/system_2x2.json --method lu
-python -m mathlab determinant examples/matrix_3x3.json
-python benchmarks/bench_methods.py
+python -m mathlab eigen examples/diagonal_3x3.json
+python -m mathlab eigen examples/diagonal_3x3.json --method inverse
+python -m mathlab eigen examples/diagonal_3x3.json --method inverse --shift 4.7
+python benchmarks/bench_spectral.py
 ```
 
-Exemple bibliothèque :
+## Utilisation comme bibliothèque
 
 ```python
-from mathlab.linalg import lu_factor, lu_solve
-A = [[0.0, 2.0], [1.0, 1.0]]
-b = [4.0, 3.0]
-L, U, p = lu_factor(A)
-x = lu_solve(L, U, p, b)
-print(x)  # [1.0, 2.0]
+from mathlab.spectral import power_iteration, inverse_power_iteration
+A = [[2, 0, 0], [0, 5, 0], [0, 0, 9]]
+print(power_iteration(A))             # valeur propre dominante : 9
+print(inverse_power_iteration(A))     # valeur propre de plus petit module : 2
 ```
 
-Voir `docs/MATHEMATICAL_FOUNDATIONS.md`, `docs/ARCHITECTURE.md` et `docs/ROADMAP.md`.
-
-Projet pédagogique et expérimental : ne pas utiliser comme solveur certifié pour des calculs critiques sans validation indépendante.
+Les fonctions retournent `(valeur_propre, vecteur_propre, iterations, residu)`. Voir `docs/MATHEMATICAL_FOUNDATIONS.md` pour les hypothèses et limites.
