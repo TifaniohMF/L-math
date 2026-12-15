@@ -194,21 +194,6 @@ Les benchmarks dépendent du matériel, de la version de Python et de la charge 
 
 Pour approfondir : [docs/APPROXIMATION.md](docs/APPROXIMATION.md), [docs/MATHEMATICAL_FOUNDATIONS.md](docs/MATHEMATICAL_FOUNDATIONS.md) et [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## 🧭 Feuille de route
-
-| Version | Axe | État |
-|---|---|---|
-| 0.1.x | Fondations et élimination de Gauss | Réalisé |
-| 0.2.x | Factorisation LU | Réalisé |
-| 0.3.x | Méthodes spectrales | Réalisé |
-| 0.4.0 | Interpolation et moindres carrés | Version actuelle |
-| 0.5.x | Dérivation numérique et quadrature | À construire |
-| 0.6.x | Équations différentielles ordinaires | À construire |
-| 0.7.x | Probabilités et statistiques | À construire |
-| 0.8.x | Optimisation numérique | À construire |
-| 1.0.0 | API stabilisée et validation élargie | Objectif |
-| 2.x | Extensions natives C/C++ si justifiées | Long terme |
-
 ## 🤝 Contribution
 
 Les contributions pédagogiques et techniques sont bienvenues : correction d'une preuve, nouveau cas de test, exemple, documentation ou amélioration mesurée. Avant toute proposition, exécuter les tests et décrire le problème traité, la méthode choisie et les limites connues.
