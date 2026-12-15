@@ -3,11 +3,12 @@ import argparse,json,sys
 from . import __version__
 from .errors import MathLabError
 from .linalg import determinant,lu_factor,lu_solve,residual_norm,solve
+from .approximation import lagrange_evaluate, newton_evaluate, polynomial_least_squares, polynomial_evaluate
 from .spectral import inverse_power_iteration, power_iteration
 
 def load(path):
     with open(path,encoding="utf-8") as f: d=json.load(f)
-    if "A" not in d: raise ValueError("Clé A absente")
+    if not isinstance(d, dict): raise ValueError("Le JSON doit contenir un objet")
     return d
 
 def main(argv=None):
@@ -17,6 +18,10 @@ def main(argv=None):
     p=sub.add_parser("lu"); p.add_argument("file")
     p=sub.add_parser("determinant"); p.add_argument("file")
     p=sub.add_parser("eigen"); p.add_argument("file"); p.add_argument("--method",choices=("power","inverse"),default="power"); p.add_argument("--shift",type=float,default=0.0); p.add_argument("--tol",type=float,default=1e-10); p.add_argument("--max-iter",type=int,default=1000)
+    p=sub.add_parser("interpolate", help="Évaluer un interpolant polynomial")
+    p.add_argument("file"); p.add_argument("--method",choices=("lagrange","newton"),default="newton"); p.add_argument("--at",type=float,required=True)
+    p=sub.add_parser("fit", help="Ajustement polynomial par moindres carrés")
+    p.add_argument("file"); p.add_argument("--degree",type=int,default=1); p.add_argument("--at",type=float)
     sub.add_parser("demo"); a=parser.parse_args(argv)
     try:
         if a.cmd=="solve":
@@ -36,6 +41,20 @@ def main(argv=None):
             lam,v,it,res=result
             print("MATHLAB v{} — méthode spectrale {}".format(__version__,a.method))
             print("Valeur propre approx. = {:.12g}".format(lam)); print("Vecteur propre =",v); print("Itérations =",it); print("Résidu = {:.6e}".format(res))
+        elif a.cmd=="interpolate":
+            d=load(a.file)
+            if "x" not in d or "y" not in d: raise ValueError("Le fichier doit contenir x et y")
+            fn=lagrange_evaluate if a.method=="lagrange" else newton_evaluate
+            value=fn(d["x"],d["y"],a.at)
+            print("MATHLAB v{} — interpolation {}".format(__version__,a.method))
+            print("P({:.10g}) = {:.12g}".format(a.at,value))
+        elif a.cmd=="fit":
+            d=load(a.file)
+            coeff,res=polynomial_least_squares(d["x"],d["y"],a.degree)
+            print("MATHLAB v{} — moindres carrés (degré {})".format(__version__,a.degree))
+            print("Coefficients (puissances croissantes) =",coeff)
+            print("Norme du résidu = {:.6e}".format(res))
+            if a.at is not None: print("P({:.10g}) = {:.12g}".format(a.at,polynomial_evaluate(coeff,a.at)))
         elif a.cmd=="demo":
             A,b=[[0.,2.],[1.,1.]],[4.,3.]; L,U,p=lu_factor(A); x=lu_solve(L,U,p,b)
             print("MATHLAB v{} — démonstration LU".format(__version__)); print("Permutation:",p); print("Solution:",x); print("det(A):",determinant(A)); print("Résidu:",residual_norm(A,x,b))

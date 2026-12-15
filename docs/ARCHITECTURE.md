@@ -1,14 +1,14 @@
-# Architecture MathLab v0.2.0
+# Architecture de MathLab
 
-- `linalg.py` : algorithmes mathématiques indépendants de l'interface.
-- `errors.py` : exceptions du domaine.
-- `cli.py` : interface terminal.
-- `tests/` : tests de correction et de cas limites.
-- `benchmarks/` : mesures indicatives.
-- `docs/` : théorie, architecture et feuille de route.
+MathLab est organisé en modules Python indépendants et une interface CLI légère.
 
-`lu_factor(A)` retourne `(L, U, permutation)` selon la convention `P A = L U`. `lu_solve` permet de réutiliser cette factorisation avec plusieurs seconds membres. Python reste l'implémentation de référence avant toute optimisation C ou C++.
+- `mathlab/linalg.py` : matrices, systèmes linéaires, factorisation LU et déterminant.
+- `mathlab/spectral.py` : méthodes itératives de calcul spectral.
+- `mathlab/approximation.py` : interpolation et approximation polynomiale.
+- `mathlab/cli.py` : chargement des exemples JSON et commandes utilisateur.
+- `tests/` : validation unitaire des comportements numériques.
+- `examples/` : données d'entrée reproductibles.
+- `benchmarks/` : mesures exploratoires, sans seuil temporel imposé.
+- `docs/` : fondements mathématiques, architecture et feuille de route.
 
-## Module spectral
-
-`mathlab/spectral.py` contient les itérations de puissance, le quotient de Rayleigh et le calcul du résidu propre. Les résolutions de l itération inverse réutilisent le solveur Gauss existant ; aucun inverse matriciel explicite n est construit.
+Les modules de calcul n'effectuent pas d'accès réseau et ne dépendent pas de bibliothèques externes. Les fonctions retournent des objets Python standards. Les coefficients des polynômes sont exprimés par puissances croissantes.
