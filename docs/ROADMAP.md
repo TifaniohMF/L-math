@@ -1,18 +1,17 @@
 # Feuille de route MathLab
 
-| Version | Objectif | État |
+| Version | Domaine | État |
 |---|---|---|
-| 0.1.0 | Fondations, matrices et élimination de Gauss | Terminé |
-| 0.2.0 | Factorisation LU avec pivotement partiel | Terminé |
-| 0.3.0 | Méthodes de la puissance et puissance inverse | Terminé |
-| 0.4.0 | Interpolation de Lagrange/Newton et moindres carrés QR | Terminé |
-| 0.5.x | Dérivation numérique et quadrature | À venir |
-| 0.6.x | EDO : Euler et Runge-Kutta | À venir |
-| 0.7.x | Probabilités, statistiques et Monte-Carlo | À venir |
-| 0.8.x | Optimisation numérique | À venir |
-| 1.0.0 | Stabilisation de l'API, documentation et validation | Objectif |
-| 2.x | Extensions C/C++ guidées par les benchmarks | Long terme |
+| 0.1.0 | Algèbre matricielle et élimination de Gauss | Réalisé |
+| 0.2.0 | Factorisation LU et déterminant | Réalisé |
+| 0.3.0 | Méthodes spectrales | Réalisé |
+| 0.4.0 | Interpolation et moindres carrés | Réalisé |
+| 0.5.0 | Dérivation et intégration numérique | Réalisé |
+| 0.6.0 | Équations différentielles ordinaires : Euler et Runge-Kutta | À construire |
+| 0.7.0 | Probabilités, statistiques et Monte-Carlo | À construire |
+| 0.8.0 | Optimisation numérique | À construire |
+| 0.9.0 | Simulation et systèmes dynamiques | À construire |
+| 1.0.0 | API stabilisée, documentation et validation élargie | Objectif |
+| 2.x | Extensions C/C++ si les mesures les justifient | Long terme |
 
-## Principes de développement
-
-Chaque nouvelle version doit conserver les tests des versions précédentes, documenter les hypothèses mathématiques, ajouter des tests de cas limites et rester utilisable sans dépendances scientifiques lourdes. Une optimisation native ne sera retenue que si un profilage reproductible la justifie.
+Chaque nouvelle méthode doit être accompagnée de ses hypothèses, d'une explication mathématique, de tests de validation et d'au moins un exemple reproductible.

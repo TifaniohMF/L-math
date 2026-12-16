@@ -5,6 +5,7 @@ from .errors import MathLabError
 from .linalg import determinant,lu_factor,lu_solve,residual_norm,solve
 from .approximation import lagrange_evaluate, newton_evaluate, polynomial_least_squares, polynomial_evaluate
 from .spectral import inverse_power_iteration, power_iteration
+from .numerical import differentiate, integrate
 
 def load(path):
     with open(path,encoding="utf-8") as f: d=json.load(f)
@@ -22,6 +23,12 @@ def main(argv=None):
     p.add_argument("file"); p.add_argument("--method",choices=("lagrange","newton"),default="newton"); p.add_argument("--at",type=float,required=True)
     p=sub.add_parser("fit", help="Ajustement polynomial par moindres carrés")
     p.add_argument("file"); p.add_argument("--degree",type=int,default=1); p.add_argument("--at",type=float)
+    p=sub.add_parser("differentiate", help="Dériver numériquement un polynôme")
+    p.add_argument("file"); p.add_argument("--at",type=float,required=True); p.add_argument("--step",type=float,default=1e-5)
+    p.add_argument("--method",choices=("forward","backward","central"),default="central"); p.add_argument("--order",type=int,choices=(1,2),default=1)
+    p=sub.add_parser("integrate", help="Intégrer numériquement un polynôme")
+    p.add_argument("file"); p.add_argument("--a",type=float,required=True); p.add_argument("--b",type=float,required=True)
+    p.add_argument("--n",type=int,default=100); p.add_argument("--method",choices=("left","right","midpoint","trapezoid","simpson"),default="simpson")
     sub.add_parser("demo"); a=parser.parse_args(argv)
     try:
         if a.cmd=="solve":
@@ -55,6 +62,16 @@ def main(argv=None):
             print("Coefficients (puissances croissantes) =",coeff)
             print("Norme du résidu = {:.6e}".format(res))
             if a.at is not None: print("P({:.10g}) = {:.12g}".format(a.at,polynomial_evaluate(coeff,a.at)))
+        elif a.cmd=="differentiate":
+            d=load(a.file); value=differentiate(d["coefficients"],a.at,h=a.step,method=a.method,order=a.order)
+            print("MATHLAB v{} — dérivation numérique".format(__version__))
+            print("Dérivée d'ordre {} en x={} = {:.12g}".format(a.order,a.at,value))
+            print("Méthode = {}; pas = {}".format(a.method,a.step))
+        elif a.cmd=="integrate":
+            d=load(a.file); value=integrate(d["coefficients"],a.a,a.b,n=a.n,method=a.method)
+            print("MATHLAB v{} — intégration numérique".format(__version__))
+            print("Intégrale approx. = {:.12g}".format(value))
+            print("Intervalle = [{}, {}]; sous-intervalles = {}; méthode = {}".format(a.a,a.b,a.n,a.method))
         elif a.cmd=="demo":
             A,b=[[0.,2.],[1.,1.]],[4.,3.]; L,U,p=lu_factor(A); x=lu_solve(L,U,p,b)
             print("MATHLAB v{} — démonstration LU".format(__version__)); print("Permutation:",p); print("Solution:",x); print("det(A):",determinant(A)); print("Résidu:",residual_norm(A,x,b))
