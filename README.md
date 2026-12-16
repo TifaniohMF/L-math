@@ -1,88 +1,171 @@
 <div align="center">
-  <img src="assets/mathlab-cover.png" alt="Illustration scientifique de MathLab" width="100%">
-  <h1>MathLab</h1>
+  <img src="assets/mathlab-cover.png" alt="Visualisation scientifique de MathLab : courbe d'interpolation, points de données, matrice, vecteurs et surface numérique" width="100%" />
+  <h1>L-math</h1>
   <p><strong>Explore mathematics. Build numerical methods. Verify every result.</strong></p>
+  <p><em>Un laboratoire de calcul mathématique léger, pédagogique et open source.</em></p>
   <p>
-    <img alt="Version" src="https://img.shields.io/badge/version-0.6.0-2563eb">
-    <img alt="Python" src="https://img.shields.io/badge/Python-3.8%2B-3776AB">
-    <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e">
-    <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-none-8b5cf6">
+    <img src="https://img.shields.io/badge/version-0.5.0-2563eb" alt="Version 0.5.0" />
+    <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB" alt="Python 3.8 ou supérieur" />
+    <img src="https://img.shields.io/badge/dependencies-none-16a34a" alt="Aucune dépendance externe" />
+    <img src="https://img.shields.io/badge/license-MIT-64748b" alt="Licence MIT" />
   </p>
 </div>
 
-**MathLab** est un laboratoire open source de calcul mathématique écrit en Python. Il rassemble des méthodes de calcul numérique dans un outil léger, documenté et vérifiable. Il s'adresse aux étudiants, enseignants, autodidactes et développeurs qui souhaitent expérimenter les mathématiques appliquées sans installer une pile scientifique volumineuse.
+**L-math** est un petit environnement de calcul scientifique en ligne de commande. Il rassemble des méthodes de mathématiques appliquées dans un logiciel simple à installer, sans NumPy, SciPy ni dépendance Python externe.
 
-> Cette version ajoute la résolution numérique des équations différentielles ordinaires (EDO), avec Euler explicite, Heun et Runge–Kutta d'ordre 4.
+Il s'adresse aux étudiants, enseignants, autodidactes et curieux qui souhaitent **résoudre des problèmes, expérimenter des algorithmes et comprendre les méthodes numériques** sans installer une pile scientifique volumineuse.
 
-## À quoi sert MathLab ?
+> **À savoir :** L-math est un projet pédagogique en développement. Il est utile pour apprendre et expérimenter, mais ne remplace pas les bibliothèques scientifiques éprouvées pour les calculs de production, critiques ou de très grande dimension.
 
-- Résoudre des systèmes linéaires et étudier les matrices.
-- Approcher des valeurs propres et vecteurs propres.
-- Interpoler des données et ajuster des polynômes.
-- Calculer des dérivées et intégrales numériques.
-- Résoudre des problèmes à valeur initiale pour des EDO scalaires.
-- Comparer les méthodes à l'aide de tests et de petits benchmarks.
+## Sommaire
 
-## Démarrage rapide
+- [Pourquoi utiliser L-math ?](#pourquoi-utiliser-mathlab-)
+- [Fonctionnalités](#fonctionnalités)
+- [Installation](#installation)
+- [Premiers calculs](#premiers-calculs)
+- [Utiliser ses propres données](#utiliser-ses-propres-données)
+- [Référence des commandes](#référence-des-commandes)
+- [Précision et limites](#précision-et-limites)
+- [Tests](#tests)
+- [Documentation](#documentation)
+- [Contribuer](#contribuer)
+- [Licence](#licence)
 
-### Prérequis
+## Pourquoi utiliser L-math ?
 
-- Python 3.8 ou plus récent.
-- Aucun paquet Python externe requis pour les fonctionnalités du cœur.
-- Linux, macOS, Windows ou Termux (Android) avec Python.
-
-### Installation
-
-Clonez le dépôt :
-
-```bash
-git clone https://github.com/VOTRE-PSEUDO/MathLab.git
-cd MathLab
-```
-
-Ou téléchargez l'archive ZIP de la version souhaitée et extrayez-la. MathLab n'exige pas d'installation par `pip` : les commandes ci-dessous s'exécutent depuis le dossier du projet.
-
-### Premier essai
-
-```bash
-python --version
-python -m mathlab --version
-python -m mathlab demo
-```
-
-### Résoudre une EDO en une commande
-
-L'exemple fourni correspond à la décroissance exponentielle :
-
-\[
-y'(t)=-y(t),\qquad y(0)=1,\qquad y(1)=e^{-1}.
-\]
-
-```bash
-python -m mathlab ode examples/ode_decay.json --method rk4 --steps 10
-```
-
-Comparer les trois méthodes :
-
-```bash
-python -m mathlab ode examples/ode_decay.json --method euler --steps 10
-python -m mathlab ode examples/ode_decay.json --method heun  --steps 10
-python -m mathlab ode examples/ode_decay.json --method rk4   --steps 10
-```
-
-La sortie affiche l'approximation finale, la valeur exacte de référence si elle est fournie dans le fichier JSON, l'erreur absolue et quelques points de la trajectoire.
+- **Simple :** Python 3.8+ suffit ; aucune bibliothèque externe à installer.
+- **Léger :** conçu pour fonctionner sur Linux, Ubuntu et Termux, y compris sur Android ARM 32 bits.
+- **Pédagogique :** les méthodes sont implémentées de façon lisible et accompagnées de leurs fondements mathématiques.
+- **Vérifiable :** les fonctionnalités sont accompagnées de tests et d'exemples reproductibles.
+- **Évolutif :** le projet s'enrichit progressivement, tout en conservant les modules précédents.
 
 ## Fonctionnalités
 
-| Domaine | Méthodes disponibles |
+| Domaine | Ce que vous pouvez faire |
 |---|---|
-| Algèbre linéaire | Élimination de Gauss, LU avec pivotement, déterminant |
-| Calcul spectral | Méthode de la puissance, puissance inverse avec décalage |
-| Approximation | Interpolation de Lagrange et Newton, moindres carrés |
-| Calcul numérique | Différences finies, rectangles, point milieu, trapèzes, Simpson |
+| Algèbre linéaire | Opérations matricielles, résolution de systèmes par Gauss |
+| Factorisation LU | Factoriser une matrice, résoudre des systèmes et calculer un déterminant |
+| Méthodes spectrales | Approcher la valeur propre dominante ou une valeur propre proche d'un décalage |
+| Interpolation | Évaluer un interpolant par Lagrange ou Newton |
+| Moindres carrés | Ajuster un polynôme aux données par factorisation QR |
+| Dérivation numérique | Approximer les dérivées première et seconde par différences finies |
+| Intégration numérique | Calculer une approximation par rectangles, point milieu, trapèzes ou Simpson |
 | Équations différentielles | Euler explicite, Heun, Runge–Kutta classique RK4 |
 
-## Résoudre une équation différentielle
+## Installation
+
+### Prérequis
+
+- Python **3.8 ou supérieur**.
+- Aucun paquet Python externe.
+- Environnements ciblés : Ubuntu, Linux et Termux sur Android (ARM 32 bits inclus).
+
+### Option A — Télécharger l'archive
+
+Téléchargez l'archive de la version souhaitée depuis la section **Releases** du dépôt GitHub, extrayez-la, puis ouvrez un terminal dans le dossier `MathLab-v0.5.0`.
+
+### Option B — Cloner le dépôt
+
+```bash
+git clone <URL_DU_DEPOT_GITHUB>
+cd MathLab
+```
+
+Remplacez `<URL_DU_DEPOT_GITHUB>` par l'adresse GitHub du dépôt.
+
+### Ubuntu / Linux
+
+```bash
+sudo apt update
+sudo apt install python3
+python3 --version
+```
+
+### Termux (Android)
+
+```bash
+pkg update
+pkg install python git
+python --version
+```
+
+MathLab n'a pas besoin d'être compilé et ne nécessite pas de connexion Internet après son installation.
+
+## Premiers calculs
+
+Toutes les commandes suivantes s'exécutent depuis le dossier racine du projet.
+
+### 1. Afficher l'aide
+
+```bash
+python -m mathlab --help
+python -m mathlab --version
+```
+
+### 2. Résoudre un système linéaire
+
+```bash
+python -m mathlab solve examples/system_3x3.json --method gauss
+```
+
+Pour utiliser la factorisation LU :
+
+```bash
+python -m mathlab solve examples/system_3x3.json --method lu
+```
+
+### 3. Calculer un déterminant
+
+```bash
+python -m mathlab determinant examples/matrix_3x3.json
+```
+
+### 4. Approcher une valeur propre
+
+```bash
+python -m mathlab eigen examples/diagonal_3x3.json --method power
+```
+
+### 5. Interpoler des données
+
+```bash
+python -m mathlab interpolate examples/interpolation.json --method newton --at 1.5
+```
+
+### 6. Ajuster une courbe par moindres carrés
+
+```bash
+python -m mathlab fit examples/measurements.json --degree 1 --at 2.5
+```
+
+### 7. Dériver un polynôme numériquement
+
+L'exemple fourni représente `p(x) = 1 - 2x + x³`.
+
+```bash
+python -m mathlab differentiate examples/polynomial.json --at 2 --method central --step 0.0001
+```
+
+Pour calculer la dérivée seconde :
+
+```bash
+python -m mathlab differentiate examples/polynomial.json --at 2 --order 2 --step 0.001
+```
+
+### 8. Intégrer un polynôme
+
+Calculer l'intégrale sur `[0, 2]` par Simpson :
+
+```bash
+python -m mathlab integrate examples/polynomial.json --a 0 --b 2 --n 100 --method simpson
+```
+
+Comparer avec la méthode des trapèzes :
+
+```bash
+python -m mathlab integrate examples/polynomial.json --a 0 --b 2 --n 100 --method trapezoid
+```
+### 9. Résoudre une équation différentielle
 
 Le module EDO traite le problème scalaire
 
@@ -136,89 +219,131 @@ Le fichier `examples/ode_decay.json` utilise le modèle linéaire homogène `y' 
 
 La commande CLI de cette version prend en charge ce modèle pédagogique précis. Pour toute fonction `f(t,y)` plus générale, utilisez l'API Python `solve_ivp`.
 
-## Autres commandes
+## Utiliser ses propres données
 
-```bash
-# Système linéaire
-python -m mathlab solve examples/system_3x3.json --method lu
+Les fichiers d'entrée sont au format JSON. Pour la dérivation et l'intégration, créez par exemple `mon_polynome.json` :
 
-# Valeur propre dominante
-python -m mathlab eigen examples/diagonal_3x3.json --method power
-
-# Interpolation de Newton
-python -m mathlab interpolate examples/interpolation.json --method newton --at 1.5
-
-# Ajustement polynomial
-python -m mathlab fit examples/measurements.json --degree 1
-
-# Dérivation numérique
-python -m mathlab differentiate examples/polynomial.json --at 2 --method central
-
-# Intégration de Simpson (n doit être pair)
-python -m mathlab integrate examples/polynomial.json --a 0 --b 2 --n 100 --method simpson
+```json
+{
+  "description": "p(x) = 2 - 3x + 4x^2",
+  "coefficients": [2, -3, 4]
+}
 ```
 
-L'aide intégrée liste les options disponibles :
+Les coefficients sont rangés par puissances croissantes : `[c0, c1, c2]` représente `c0 + c1*x + c2*x²`.
+
+Utilisez ensuite ce fichier dans les commandes :
 
 ```bash
-python -m mathlab --help
-python -m mathlab ode --help
+python -m mathlab differentiate mon_polynome.json --at 1 --method central
+python -m mathlab integrate mon_polynome.json --a 0 --b 3 --n 100 --method simpson
 ```
 
-## Vérifier le projet
+Pour les autres modules, consultez les exemples présents dans `examples/` : systèmes linéaires, matrices, valeurs propres, interpolation et mesures.
 
-Depuis la racine du dépôt :
+## Référence des commandes
+
+| Commande | Rôle | Paramètres principaux |
+|---|---|---|
+| `solve` | Résoudre `Ax=b` | `--method gauss\|lu` |
+| `lu` | Afficher `PA=LU` | fichier contenant `A` |
+| `determinant` | Calculer `det(A)` | fichier contenant `A` |
+| `eigen` | Approximer une valeur propre | `--method`, `--shift`, `--tol`, `--max-iter` |
+| `interpolate` | Évaluer l'interpolant | `--method lagrange\|newton`, `--at` |
+| `fit` | Ajuster un polynôme | `--degree`, `--at` |
+| `differentiate` | Dériver numériquement | `--at`, `--step`, `--method`, `--order` |
+| `integrate` | Intégrer numériquement | `--a`, `--b`, `--n`, `--method` |
+
+Méthodes de dérivation : `forward`, `backward`, `central`. Méthodes d'intégration : `left`, `right`, `midpoint`, `trapezoid`, `simpson`.
+
+## Précision et limites
+
+Les calculs reposent sur les nombres flottants Python (`float`, généralement en double précision). Quelques précautions :
+
+- Un pas `h` trop grand augmente l'erreur de troncature ; un pas trop petit peut amplifier les erreurs d'arrondi.
+- Les formules centrées sont généralement plus précises que les formules progressives ou rétrogrades, à pas comparable et loin des problèmes de régularité.
+- Simpson exige un nombre **pair** de sous-intervalles.
+- Les méthodes composites supposent que la fonction est suffisamment régulière sur l'intervalle pour atteindre leurs ordres de convergence théoriques.
+- Les algorithmes sont conçus pour l'apprentissage et les problèmes de taille modeste. Vérifiez les résultats sur les cas sensibles ou mal conditionnés.
+
+La CLI accepte volontairement des **coefficients polynomiaux** pour ces nouveaux calculs : elle n'exécute pas de fonction Python arbitraire fournie dans un JSON.
+
+### Premier essai
+
+```bash
+python --version
+python -m mathlab --version
+python -m mathlab demo
+```
+
+### Résoudre une EDO en une commande
+
+L'exemple fourni correspond à la décroissance exponentielle :
+
+\[
+y'(t)=-y(t),\qquad y(0)=1,\qquad y(1)=e^{-1}.
+\]
+
+```bash
+python -m mathlab ode examples/ode_decay.json --method rk4 --steps 10
+```
+
+Comparer les trois méthodes :
+
+```bash
+python -m mathlab ode examples/ode_decay.json --method euler --steps 10
+python -m mathlab ode examples/ode_decay.json --method heun  --steps 10
+python -m mathlab ode examples/ode_decay.json --method rk4   --steps 10
+```
+
+La sortie affiche l'approximation finale, la valeur exacte de référence si elle est fournie dans le fichier JSON, l'erreur absolue et quelques points de la trajectoire.
+
+## Tests
+
+Depuis la racine du projet :
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Lancer les benchmarks indicatifs :
+Pour lancer les benchmarks :
 
 ```bash
-python benchmarks/bench_ode.py
+python benchmarks/bench_methods.py
+python benchmarks/bench_spectral.py
+python benchmarks/bench_approximation.py
 python benchmarks/bench_numerical.py
+python benchmarks/bench_ode.py
 ```
 
-Les temps dépendent fortement du processeur, de la version de Python et de la charge du système. Les benchmarks servent à comparer des méthodes sur une même machine ; ils ne constituent pas des garanties de performance.
+Les temps dépendent du matériel et de la version de Python. Les benchmarks sont indicatifs : comparez les méthodes sur la même machine, dans des conditions similaires.
 
-## Structure du dépôt
+## Documentation
 
-```text
-MathLab/
-├── assets/          # Illustration du projet
-├── benchmarks/      # Scripts de comparaison
-├── docs/            # Fondements mathématiques et architecture
-├── examples/        # Données d'exemple prêtes à l'emploi
-├── mathlab/         # Bibliothèque et interface en ligne de commande
-├── tests/           # Tests unitaires
-├── LICENSE
-└── README.md
-```
-
-## Limites connues
-
-- Le solveur EDO actuel est scalaire et utilise un pas fixe.
-- Euler, Heun et RK4 sont des méthodes explicites : elles peuvent être instables pour certains problèmes raides ou avec un pas trop grand.
-- La CLI EDO expose pour l'instant le modèle `y' = rate*y`; l'API Python accepte des fonctions `f(t,y)` générales.
-- MathLab est un projet pédagogique et expérimental ; les résultats numériques doivent être contrôlés selon le problème traité.
+- `docs/MATHEMATICAL_FOUNDATIONS.md` — algèbre linéaire et méthodes spectrales.
+- `docs/APPROXIMATION.md` — interpolation et moindres carrés.
+- `docs/NUMERICAL_CALCULUS.md` — dérivation, quadrature et ordres d'erreur.
+- `docs/ARCHITECTURE.md` — organisation technique du projet.
+- `docs/ROADMAP.md` — prochaines étapes.
 
 ## Contribuer
 
-Les contributions sont les bienvenues : signalement de bugs, cas de test, exemples, documentation et nouvelles méthodes. Pour proposer une modification :
+Les contributions sont les bienvenues : signalement d'un bug, proposition d'exemple, amélioration de documentation, test supplémentaire ou nouvelle méthode numérique.
 
-1. Ouvrez une issue décrivant le problème ou l'idée.
-2. Créez une branche dédiée.
-3. Ajoutez des tests pour tout changement de comportement.
-4. Vérifiez que `python -m unittest discover -s tests -v` passe.
-5. Ouvrez une pull request avec une description claire et un exemple d'utilisation.
+1. Décrivez le problème ou le besoin rencontré.
+2. Expliquez la méthode mathématique envisagée et ses hypothèses.
+3. Ajoutez des tests reproductibles.
+4. Exécutez la suite complète avant de proposer votre modification.
+
+Pour signaler un problème, ouvrez une *Issue* dans le dépôt GitHub du projet.
 
 ## Licence
 
-MathLab est distribué sous licence MIT. Consultez [`LICENSE`](LICENSE).
+L-math est distribué sous licence **MIT**. Consultez le fichier [`LICENSE`](LICENSE).
 
 ---
 
 <div align="center">
-  <strong>MathLab — Learn the method. Test the result. Understand the mathematics.</strong>
+  <strong>L-math — comprendre les mathématiques, construire les méthodes, vérifier les résultats.</strong>
+  <br />Made for learners, educators and curious minds.
 </div>
