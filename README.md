@@ -1,209 +1,273 @@
 <div align="center">
-  <img src="assets/mathlab-cover.png" alt="Illustration scientifique MathLab : interpolation, matrices, vecteurs et surfaces numériques" width="100%" />
+  <img src="assets/mathlab-cover.png" alt="Visualisation scientifique de MathLab : courbe d'interpolation, points de données, matrice, vecteurs et surface numérique" width="100%" />
   <h1>MathLab</h1>
-  <p><strong>Un laboratoire numérique pour explorer, comprendre et expérimenter les mathématiques.</strong></p>
+  <p><strong>Explore mathematics. Build numerical methods. Verify every result.</strong></p>
+  <p><em>Un laboratoire de calcul mathématique léger, pédagogique et open source.</em></p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.4.0-2563eb" alt="Version 0.4.0" />
-    <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB" alt="Python 3.8+" />
-    <img src="https://img.shields.io/badge/dependencies-zero-16a34a" alt="Sans dépendance externe" />
+    <img src="https://img.shields.io/badge/version-0.5.0-2563eb" alt="Version 0.5.0" />
+    <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB" alt="Python 3.8 ou supérieur" />
+    <img src="https://img.shields.io/badge/dependencies-none-16a34a" alt="Aucune dépendance externe" />
     <img src="https://img.shields.io/badge/license-MIT-64748b" alt="Licence MIT" />
   </p>
 </div>
 
-**MathLab** est un projet open source de calcul scientifique construit progressivement autour d'une idée : relier les fondements mathématiques, les algorithmes numériques et leur validation expérimentale. Il privilégie une implémentation Python lisible, des tests reproductibles et une architecture légère, adaptée aussi bien à un ordinateur modeste qu'à **Termux sur Android ARM 32 bits**.
+**MathLab** est un petit environnement de calcul scientifique en ligne de commande. Il rassemble des méthodes de mathématiques appliquées dans un logiciel simple à installer, sans NumPy, SciPy ni dépendance Python externe.
 
-> Le projet est pédagogique et expérimental. Il ne prétend pas remplacer les bibliothèques scientifiques industrielles ni garantir une précision arbitraire sur des problèmes mal conditionnés.
+Il s'adresse aux étudiants, enseignants, autodidactes et curieux qui souhaitent **résoudre des problèmes, expérimenter des algorithmes et comprendre les méthodes numériques** sans installer une pile scientifique volumineuse.
+
+> **À savoir :** MathLab est un projet pédagogique en développement. Il est utile pour apprendre et expérimenter, mais ne remplace pas les bibliothèques scientifiques éprouvées pour les calculs de production, critiques ou de très grande dimension.
 
 ## Sommaire
 
-- [Vision](#-vision)
-- [Fonctionnalités](#-fonctionnalités)
-- [Installation](#-installation)
-- [Démarrage rapide](#-démarrage-rapide)
-- [Exemples](#-exemples)
-- [Organisation du dépôt](#-organisation-du-dépôt)
-- [Tests et benchmarks](#-tests-et-benchmarks)
-- [Principes numériques](#-principes-numériques)
-- [Feuille de route](#-feuille-de-route)
-- [Contribution](#-contribution)
-- [Licence](#-licence)
+- [Pourquoi utiliser MathLab ?](#pourquoi-utiliser-mathlab-)
+- [Fonctionnalités](#fonctionnalités)
+- [Installation](#installation)
+- [Premiers calculs](#premiers-calculs)
+- [Utiliser ses propres données](#utiliser-ses-propres-données)
+- [Référence des commandes](#référence-des-commandes)
+- [Précision et limites](#précision-et-limites)
+- [Tests](#tests)
+- [Documentation](#documentation)
+- [Contribuer](#contribuer)
+- [Licence](#licence)
 
-## 🎯 Vision
+## Pourquoi utiliser MathLab ?
 
-MathLab suit une démarche scientifique et progressive :
+- **Simple :** Python 3.8+ suffit ; aucune bibliothèque externe à installer.
+- **Léger :** conçu pour fonctionner sur Linux, Ubuntu et Termux, y compris sur Android ARM 32 bits.
+- **Pédagogique :** les méthodes sont implémentées de façon lisible et accompagnées de leurs fondements mathématiques.
+- **Vérifiable :** les fonctionnalités sont accompagnées de tests et d'exemples reproductibles.
+- **Évolutif :** le projet s'enrichit progressivement, tout en conservant les modules précédents.
 
-1. **Formuler** le problème et les hypothèses mathématiques.
-2. **Démontrer** les propriétés utiles de la méthode.
-3. **Implémenter** un algorithme simple et explicable.
-4. **Vérifier** les résultats par des tests et des cas limites.
-5. **Mesurer** les performances et les erreurs numériques.
-6. **Documenter** les choix, limites et résultats.
+## Fonctionnalités
 
-Python constitue l'implémentation de référence. Des noyaux C ou C++ ne seront envisagés que lorsqu'un benchmark reproductible montrera un besoin réel.
-
-## 🧮 Fonctionnalités
-
-| Domaine | Fonctionnalités |
+| Domaine | Ce que vous pouvez faire |
 |---|---|
-| Algèbre linéaire | Opérations matricielles, produit matrice-vecteur, Gauss avec pivotement partiel |
-| Factorisation | LU avec pivotement partiel, résolution réutilisable, déterminant |
-| Calcul spectral | Puissance, puissance inverse avec décalage, quotient de Rayleigh, résidu propre |
-| Interpolation | Lagrange, différences divisées et évaluation de Newton |
-| Approximation | Ajustement polynomial par moindres carrés avec QR (Gram-Schmidt modifié) |
-| Qualité | Tests unitaires, exemples JSON, mesures de résidus, scripts de benchmark |
+| Algèbre linéaire | Opérations matricielles, résolution de systèmes par Gauss |
+| Factorisation LU | Factoriser une matrice, résoudre des systèmes et calculer un déterminant |
+| Méthodes spectrales | Approcher la valeur propre dominante ou une valeur propre proche d'un décalage |
+| Interpolation | Évaluer un interpolant par Lagrange ou Newton |
+| Moindres carrés | Ajuster un polynôme aux données par factorisation QR |
+| Dérivation numérique | Approximer les dérivées première et seconde par différences finies |
+| Intégration numérique | Calculer une approximation par rectangles, point milieu, trapèzes ou Simpson |
 
-### Nouveautés de la version 0.4.0
+### Nouveautés de la version 0.5.0
 
-- Interpolation de Lagrange et de Newton.
-- Construction des différences divisées.
-- Ajustement polynomial par moindres carrés avec factorisation QR.
-- Évaluation polynomiale par le schéma de Horner.
-- Commandes terminal dédiées et nouveaux exemples.
-- Documentation mathématique et couverture illustrée du projet.
+- Différences finies progressives, rétrogrades et centrées pour la dérivée première.
+- Différence centrée pour la dérivée seconde.
+- Quadratures composites : rectangles à gauche et à droite, point milieu, trapèzes et Simpson.
+- Commandes `differentiate` et `integrate` utilisables depuis le terminal.
+- Exemple de polynôme, tests supplémentaires et benchmark de quadrature.
+- Documentation sur les ordres d'erreur et le choix du pas numérique.
 
-## ⚙️ Installation
+## Installation
 
 ### Prérequis
 
-- Python 3.8 ou supérieur.
-- Aucun paquet Python externe nécessaire.
-- Environnements visés : Linux/Ubuntu et Termux Android (y compris ARM 32 bits).
+- Python **3.8 ou supérieur**.
+- Aucun paquet Python externe.
+- Environnements ciblés : Ubuntu, Linux et Termux sur Android (ARM 32 bits inclus).
+
+### Option A — Télécharger l'archive
+
+Téléchargez l'archive de la version souhaitée depuis la section **Releases** du dépôt GitHub, extrayez-la, puis ouvrez un terminal dans le dossier `MathLab-v0.5.0`.
+
+### Option B — Cloner le dépôt
+
+```bash
+git clone <URL_DU_DEPOT_GITHUB>
+cd MathLab
+```
+
+Remplacez `<URL_DU_DEPOT_GITHUB>` par l'adresse GitHub du dépôt.
 
 ### Ubuntu / Linux
 
 ```bash
-git clone <URL_DU_DEPOT>
-cd MathLab
-python3 -m unittest discover -s tests -v
+sudo apt update
+sudo apt install python3
+python3 --version
 ```
 
-### Termux (Android ARM 32 bits inclus)
+### Termux (Android)
 
 ```bash
 pkg update
 pkg install python git
-# Si tu utilises l'archive ZIP, extrais-la puis entre dans le dossier MathLab-v0.4.0.
-cd MathLab-v0.4.0
-python -m unittest discover -s tests -v
+python --version
 ```
 
-Aucune compilation native ni installation de NumPy/SciPy n'est requise.
+MathLab n'a pas besoin d'être compilé et ne nécessite pas de connexion Internet après son installation.
 
-## 🚀 Démarrage rapide
+## Premiers calculs
 
-Depuis la racine du dépôt :
+Toutes les commandes suivantes s'exécutent depuis le dossier racine du projet.
+
+### 1. Afficher l'aide
 
 ```bash
-# Afficher la version et l'aide
-python -m mathlab --version
 python -m mathlab --help
+python -m mathlab --version
+```
 
-# Résoudre un système linéaire avec Gauss ou LU
+### 2. Résoudre un système linéaire
+
+```bash
 python -m mathlab solve examples/system_3x3.json --method gauss
+```
+
+Pour utiliser la factorisation LU :
+
+```bash
 python -m mathlab solve examples/system_3x3.json --method lu
+```
 
-# Calculer un déterminant
+### 3. Calculer un déterminant
+
+```bash
 python -m mathlab determinant examples/matrix_3x3.json
+```
 
-# Approximer une valeur propre dominante
+### 4. Approcher une valeur propre
+
+```bash
 python -m mathlab eigen examples/diagonal_3x3.json --method power
+```
 
-# Interpoler les données à x = 1.5
-python -m mathlab interpolate examples/interpolation.json --method lagrange --at 1.5
+### 5. Interpoler des données
+
+```bash
 python -m mathlab interpolate examples/interpolation.json --method newton --at 1.5
+```
 
-# Ajuster un polynôme de degré 1 aux mesures
+### 6. Ajuster une courbe par moindres carrés
+
+```bash
 python -m mathlab fit examples/measurements.json --degree 1 --at 2.5
 ```
 
-## 📚 Exemples
+### 7. Dériver un polynôme numériquement
 
-### Interpolation
+L'exemple fourni représente `p(x) = 1 - 2x + x³`.
 
-Le fichier `examples/interpolation.json` contient :
+```bash
+python -m mathlab differentiate examples/polynomial.json --at 2 --method central --step 0.0001
+```
+
+Pour calculer la dérivée seconde :
+
+```bash
+python -m mathlab differentiate examples/polynomial.json --at 2 --order 2 --step 0.001
+```
+
+### 8. Intégrer un polynôme
+
+Calculer l'intégrale sur `[0, 2]` par Simpson :
+
+```bash
+python -m mathlab integrate examples/polynomial.json --a 0 --b 2 --n 100 --method simpson
+```
+
+Comparer avec la méthode des trapèzes :
+
+```bash
+python -m mathlab integrate examples/polynomial.json --a 0 --b 2 --n 100 --method trapezoid
+```
+
+## Utiliser ses propres données
+
+Les fichiers d'entrée sont au format JSON. Pour la dérivation et l'intégration, créez par exemple `mon_polynome.json` :
 
 ```json
 {
-  "x": [0, 1, 2],
-  "y": [1, 3, 9]
+  "description": "p(x) = 2 - 3x + 4x^2",
+  "coefficients": [2, -3, 4]
 }
 ```
 
-Les deux interpolants donnent ici le même polynôme :
+Les coefficients sont rangés par puissances croissantes : `[c0, c1, c2]` représente `c0 + c1*x + c2*x²`.
 
-\[
-P(x)=1+2x^2,\qquad P(1.5)=5.5.
-\]
-
-### Moindres carrés
-
-`examples/measurements.json` fournit des mesures légèrement bruitées. Pour ajuster une droite :
+Utilisez ensuite ce fichier dans les commandes :
 
 ```bash
-python -m mathlab fit examples/measurements.json --degree 1
+python -m mathlab differentiate mon_polynome.json --at 1 --method central
+python -m mathlab integrate mon_polynome.json --a 0 --b 3 --n 100 --method simpson
 ```
 
-La sortie présente les coefficients dans l'ordre des puissances croissantes, puis la norme euclidienne du résidu. La commande accepte aussi `--at VALEUR` pour évaluer le polynôme ajusté.
+Pour les autres modules, consultez les exemples présents dans `examples/` : systèmes linéaires, matrices, valeurs propres, interpolation et mesures.
 
-### Format des données
+## Référence des commandes
 
-Les commandes d'interpolation et d'ajustement attendent un objet JSON contenant deux tableaux de même longueur, `x` et `y`. Les abscisses doivent être distinctes pour l'interpolation. L'ajustement exige au moins `degree + 1` observations et une matrice de conception de rang complet.
+| Commande | Rôle | Paramètres principaux |
+|---|---|---|
+| `solve` | Résoudre `Ax=b` | `--method gauss\|lu` |
+| `lu` | Afficher `PA=LU` | fichier contenant `A` |
+| `determinant` | Calculer `det(A)` | fichier contenant `A` |
+| `eigen` | Approximer une valeur propre | `--method`, `--shift`, `--tol`, `--max-iter` |
+| `interpolate` | Évaluer l'interpolant | `--method lagrange\|newton`, `--at` |
+| `fit` | Ajuster un polynôme | `--degree`, `--at` |
+| `differentiate` | Dériver numériquement | `--at`, `--step`, `--method`, `--order` |
+| `integrate` | Intégrer numériquement | `--a`, `--b`, `--n`, `--method` |
 
-## 🗂️ Organisation du dépôt
+Méthodes de dérivation : `forward`, `backward`, `central`. Méthodes d'intégration : `left`, `right`, `midpoint`, `trapezoid`, `simpson`.
 
-```text
-MathLab-v0.4.0/
-├── assets/                 # Illustration du projet
-├── benchmarks/             # Mesures de performance
-├── docs/                   # Fondements mathématiques et architecture
-├── examples/               # Jeux de données JSON
-├── mathlab/
-│   ├── approximation.py    # Lagrange, Newton, moindres carrés
-│   ├── linalg.py           # Algèbre linéaire et LU
-│   ├── spectral.py         # Méthodes spectrales
-│   ├── cli.py              # Interface en ligne de commande
-│   └── ...
-└── tests/                  # Tests unitaires
-```
+## Précision et limites
 
-## 🧪 Tests et benchmarks
+Les calculs reposent sur les nombres flottants Python (`float`, généralement en double précision). Quelques précautions :
 
-Exécuter toute la suite :
+- Un pas `h` trop grand augmente l'erreur de troncature ; un pas trop petit peut amplifier les erreurs d'arrondi.
+- Les formules centrées sont généralement plus précises que les formules progressives ou rétrogrades, à pas comparable et loin des problèmes de régularité.
+- Simpson exige un nombre **pair** de sous-intervalles.
+- Les méthodes composites supposent que la fonction est suffisamment régulière sur l'intervalle pour atteindre leurs ordres de convergence théoriques.
+- Les algorithmes sont conçus pour l'apprentissage et les problèmes de taille modeste. Vérifiez les résultats sur les cas sensibles ou mal conditionnés.
+
+La CLI accepte volontairement des **coefficients polynomiaux** pour ces nouveaux calculs : elle n'exécute pas de fonction Python arbitraire fournie dans un JSON.
+
+## Tests
+
+Depuis la racine du projet :
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Lancer les benchmarks :
+Pour lancer les benchmarks :
 
 ```bash
 python benchmarks/bench_methods.py
 python benchmarks/bench_spectral.py
 python benchmarks/bench_approximation.py
+python benchmarks/bench_numerical.py
 ```
 
-Les benchmarks dépendent du matériel, de la version de Python et de la charge du système. Compare les résultats sur la même machine et dans les mêmes conditions ; ne transpose pas directement des temps obtenus sur un ordinateur vers un téléphone.
+Les temps dépendent du matériel et de la version de Python. Les benchmarks sont indicatifs : comparez les méthodes sur la même machine, dans des conditions similaires.
 
-## 🔬 Principes numériques
+## Documentation
 
-- Les calculs utilisent les flottants Python (`float`, généralement IEEE 754 double précision).
-- Les résidus servent à évaluer la qualité d'une solution, mais ne remplacent pas une analyse du conditionnement.
-- L'ajustement polynomial utilise QR plutôt que les équations normales afin d'éviter d'aggraver inutilement le conditionnement.
-- Les polynômes de degré élevé peuvent présenter des oscillations et une forte sensibilité aux données. Il faut choisir le degré avec discernement.
-- Les algorithmes actuels privilégient la clarté et l'apprentissage ; les limites numériques sont documentées dans `docs/`.
+- `docs/MATHEMATICAL_FOUNDATIONS.md` — algèbre linéaire et méthodes spectrales.
+- `docs/APPROXIMATION.md` — interpolation et moindres carrés.
+- `docs/NUMERICAL_CALCULUS.md` — dérivation, quadrature et ordres d'erreur.
+- `docs/ARCHITECTURE.md` — organisation technique du projet.
+- `docs/ROADMAP.md` — prochaines étapes.
 
-Pour approfondir : [docs/APPROXIMATION.md](docs/APPROXIMATION.md), [docs/MATHEMATICAL_FOUNDATIONS.md](docs/MATHEMATICAL_FOUNDATIONS.md) et [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+## Contribuer
 
-## 🤝 Contribution
+Les contributions sont les bienvenues : signalement d'un bug, proposition d'exemple, amélioration de documentation, test supplémentaire ou nouvelle méthode numérique.
 
-Les contributions pédagogiques et techniques sont bienvenues : correction d'une preuve, nouveau cas de test, exemple, documentation ou amélioration mesurée. Avant toute proposition, exécuter les tests et décrire le problème traité, la méthode choisie et les limites connues.
+1. Décrivez le problème ou le besoin rencontré.
+2. Expliquez la méthode mathématique envisagée et ses hypothèses.
+3. Ajoutez des tests reproductibles.
+4. Exécutez la suite complète avant de proposer votre modification.
 
-## 📄 Licence
+Pour signaler un problème, ouvrez une *Issue* dans le dépôt GitHub du projet.
 
-MathLab est distribué sous licence MIT. Voir le fichier [LICENSE](LICENSE).
+## Licence
+
+MathLab est distribué sous licence **MIT**. Consultez le fichier [`LICENSE`](LICENSE).
 
 ---
 
 <div align="center">
   <strong>MathLab — comprendre les mathématiques, construire les méthodes, vérifier les résultats.</strong>
+  <br />Made for learners, educators and curious minds.
 </div>
