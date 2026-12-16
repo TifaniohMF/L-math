@@ -1,0 +1,9 @@
+{
+  "equation": "linear_homogeneous",
+  "description": "Décroissance exponentielle : y' = -y, y(0) = 1",
+  "rate": -1.0,
+  "t0": 0.0,
+  "y0": 1.0,
+  "t_end": 1.0,
+  "exact": 0.36787944117144233
+}

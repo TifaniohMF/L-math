@@ -6,6 +6,7 @@ from .linalg import determinant,lu_factor,lu_solve,residual_norm,solve
 from .approximation import lagrange_evaluate, newton_evaluate, polynomial_least_squares, polynomial_evaluate
 from .spectral import inverse_power_iteration, power_iteration
 from .numerical import differentiate, integrate
+from .ode import solve_ivp
 
 def load(path):
     with open(path,encoding="utf-8") as f: d=json.load(f)
@@ -29,6 +30,9 @@ def main(argv=None):
     p=sub.add_parser("integrate", help="Intégrer numériquement un polynôme")
     p.add_argument("file"); p.add_argument("--a",type=float,required=True); p.add_argument("--b",type=float,required=True)
     p.add_argument("--n",type=int,default=100); p.add_argument("--method",choices=("left","right","midpoint","trapezoid","simpson"),default="simpson")
+    p=sub.add_parser("ode", help="Résoudre une EDO y' = rate*y")
+    p.add_argument("file"); p.add_argument("--method",choices=("euler","heun","rk4"),default="rk4")
+    p.add_argument("--steps",type=int,default=100)
     sub.add_parser("demo"); a=parser.parse_args(argv)
     try:
         if a.cmd=="solve":
@@ -72,6 +76,21 @@ def main(argv=None):
             print("MATHLAB v{} — intégration numérique".format(__version__))
             print("Intégrale approx. = {:.12g}".format(value))
             print("Intervalle = [{}, {}]; sous-intervalles = {}; méthode = {}".format(a.a,a.b,a.n,a.method))
+        elif a.cmd=="ode":
+            d=load(a.file)
+            if d.get("equation") != "linear_homogeneous":
+                raise ValueError("equation doit valoir linear_homogeneous")
+            rate=float(d["rate"]); t0=float(d.get("t0",0)); y0=float(d["y0"]); tend=float(d["t_end"])
+            times, values=solve_ivp(lambda t,y: rate*y,t0,y0,tend,a.steps,a.method)
+            print("MATHLAB v{} — résolution EDO ({})".format(__version__,a.method))
+            print("Pas = {:.12g}; étapes = {}".format((tend-t0)/a.steps,a.steps))
+            print("y({:.10g}) approx. = {:.12g}".format(tend,values[-1]))
+            if "exact" in d:
+                exact=float(d["exact"])
+                print("Valeur exacte = {:.12g}".format(exact))
+                print("Erreur absolue = {:.6e}".format(abs(values[-1]-exact)))
+            print("Premiers points:")
+            for t,y in list(zip(times,values))[:min(6,len(times))]: print("  t={:.6g}, y={:.12g}".format(t,y))
         elif a.cmd=="demo":
             A,b=[[0.,2.],[1.,1.]],[4.,3.]; L,U,p=lu_factor(A); x=lu_solve(L,U,p,b)
             print("MATHLAB v{} — démonstration LU".format(__version__)); print("Permutation:",p); print("Solution:",x); print("det(A):",determinant(A)); print("Résidu:",residual_norm(A,x,b))

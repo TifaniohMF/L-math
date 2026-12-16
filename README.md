@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/mathlab-cover.png" alt="Visualisation scientifique de MathLab : courbe d'interpolation, points de données, matrice, vecteurs et surface numérique" width="100%" />
-  <h1>MathLab</h1>
+  <h1>L-math</h1>
   <p><strong>Explore mathematics. Build numerical methods. Verify every result.</strong></p>
   <p><em>Un laboratoire de calcul mathématique léger, pédagogique et open source.</em></p>
   <p>
@@ -11,15 +11,15 @@
   </p>
 </div>
 
-**MathLab** est un petit environnement de calcul scientifique en ligne de commande. Il rassemble des méthodes de mathématiques appliquées dans un logiciel simple à installer, sans NumPy, SciPy ni dépendance Python externe.
+**L-math** est un petit environnement de calcul scientifique en ligne de commande. Il rassemble des méthodes de mathématiques appliquées dans un logiciel simple à installer, sans NumPy, SciPy ni dépendance Python externe.
 
 Il s'adresse aux étudiants, enseignants, autodidactes et curieux qui souhaitent **résoudre des problèmes, expérimenter des algorithmes et comprendre les méthodes numériques** sans installer une pile scientifique volumineuse.
 
-> **À savoir :** MathLab est un projet pédagogique en développement. Il est utile pour apprendre et expérimenter, mais ne remplace pas les bibliothèques scientifiques éprouvées pour les calculs de production, critiques ou de très grande dimension.
+> **À savoir :** L-math est un projet pédagogique en développement. Il est utile pour apprendre et expérimenter, mais ne remplace pas les bibliothèques scientifiques éprouvées pour les calculs de production, critiques ou de très grande dimension.
 
 ## Sommaire
 
-- [Pourquoi utiliser MathLab ?](#pourquoi-utiliser-mathlab-)
+- [Pourquoi utiliser L-math ?](#pourquoi-utiliser-mathlab-)
 - [Fonctionnalités](#fonctionnalités)
 - [Installation](#installation)
 - [Premiers calculs](#premiers-calculs)
@@ -31,7 +31,7 @@ Il s'adresse aux étudiants, enseignants, autodidactes et curieux qui souhaitent
 - [Contribuer](#contribuer)
 - [Licence](#licence)
 
-## Pourquoi utiliser MathLab ?
+## Pourquoi utiliser L-math ?
 
 - **Simple :** Python 3.8+ suffit ; aucune bibliothèque externe à installer.
 - **Léger :** conçu pour fonctionner sur Linux, Ubuntu et Termux, y compris sur Android ARM 32 bits.
@@ -50,15 +50,7 @@ Il s'adresse aux étudiants, enseignants, autodidactes et curieux qui souhaitent
 | Moindres carrés | Ajuster un polynôme aux données par factorisation QR |
 | Dérivation numérique | Approximer les dérivées première et seconde par différences finies |
 | Intégration numérique | Calculer une approximation par rectangles, point milieu, trapèzes ou Simpson |
-
-### Nouveautés de la version 0.5.0
-
-- Différences finies progressives, rétrogrades et centrées pour la dérivée première.
-- Différence centrée pour la dérivée seconde.
-- Quadratures composites : rectangles à gauche et à droite, point milieu, trapèzes et Simpson.
-- Commandes `differentiate` et `integrate` utilisables depuis le terminal.
-- Exemple de polynôme, tests supplémentaires et benchmark de quadrature.
-- Documentation sur les ordres d'erreur et le choix du pas numérique.
+| Équations différentielles | Euler explicite, Heun, Runge–Kutta classique RK4 |
 
 ## Installation
 
@@ -173,6 +165,59 @@ Comparer avec la méthode des trapèzes :
 ```bash
 python -m mathlab integrate examples/polynomial.json --a 0 --b 2 --n 100 --method trapezoid
 ```
+### 9. Résoudre une équation différentielle
+
+Le module EDO traite le problème scalaire
+
+\[
+y'=f(t,y),\qquad y(t_0)=y_0.
+\]
+
+Les méthodes ont les ordres globaux théoriques suivants, sous les hypothèses usuelles de régularité :
+
+| Méthode | Ordre global | Caractéristique |
+|---|---:|---|
+| Euler explicite | 1 | Simple, mais moins précis à pas égal |
+| Heun | 2 | Moyenne une pente initiale et une pente prédite |
+| RK4 | 4 | Bonne précision pour de nombreux problèmes non raides |
+
+### Utilisation depuis Python
+
+```python
+from mathlab import solve_ivp
+
+# y' = -y, y(0) = 1
+rhs = lambda t, y: -y
+times, values = solve_ivp(
+    rhs,
+    t0=0.0,
+    y0=1.0,
+    t_end=1.0,
+    steps=100,
+    method="rk4",
+)
+
+print("Approximation de y(1) :", values[-1])
+```
+
+`solve_ivp` renvoie deux listes de même longueur : les instants et les valeurs calculées. Les méthodes acceptées sont `euler`, `heun` et `rk4`. L'intégration dans le sens inverse du temps est possible en choisissant `t_end < t0`.
+
+### Format d'un problème EDO pour la CLI
+
+Le fichier `examples/ode_decay.json` utilise le modèle linéaire homogène `y' = rate*y` :
+
+```json
+{
+  "equation": "linear_homogeneous",
+  "rate": -1.0,
+  "t0": 0.0,
+  "y0": 1.0,
+  "t_end": 1.0,
+  "exact": 0.36787944117144233
+}
+```
+
+La commande CLI de cette version prend en charge ce modèle pédagogique précis. Pour toute fonction `f(t,y)` plus générale, utilisez l'API Python `solve_ivp`.
 
 ## Utiliser ses propres données
 
@@ -223,6 +268,36 @@ Les calculs reposent sur les nombres flottants Python (`float`, généralement e
 
 La CLI accepte volontairement des **coefficients polynomiaux** pour ces nouveaux calculs : elle n'exécute pas de fonction Python arbitraire fournie dans un JSON.
 
+### Premier essai
+
+```bash
+python --version
+python -m mathlab --version
+python -m mathlab demo
+```
+
+### Résoudre une EDO en une commande
+
+L'exemple fourni correspond à la décroissance exponentielle :
+
+\[
+y'(t)=-y(t),\qquad y(0)=1,\qquad y(1)=e^{-1}.
+\]
+
+```bash
+python -m mathlab ode examples/ode_decay.json --method rk4 --steps 10
+```
+
+Comparer les trois méthodes :
+
+```bash
+python -m mathlab ode examples/ode_decay.json --method euler --steps 10
+python -m mathlab ode examples/ode_decay.json --method heun  --steps 10
+python -m mathlab ode examples/ode_decay.json --method rk4   --steps 10
+```
+
+La sortie affiche l'approximation finale, la valeur exacte de référence si elle est fournie dans le fichier JSON, l'erreur absolue et quelques points de la trajectoire.
+
 ## Tests
 
 Depuis la racine du projet :
@@ -238,6 +313,7 @@ python benchmarks/bench_methods.py
 python benchmarks/bench_spectral.py
 python benchmarks/bench_approximation.py
 python benchmarks/bench_numerical.py
+python benchmarks/bench_ode.py
 ```
 
 Les temps dépendent du matériel et de la version de Python. Les benchmarks sont indicatifs : comparez les méthodes sur la même machine, dans des conditions similaires.
@@ -263,11 +339,11 @@ Pour signaler un problème, ouvrez une *Issue* dans le dépôt GitHub du projet.
 
 ## Licence
 
-MathLab est distribué sous licence **MIT**. Consultez le fichier [`LICENSE`](LICENSE).
+L-math est distribué sous licence **MIT**. Consultez le fichier [`LICENSE`](LICENSE).
 
 ---
 
 <div align="center">
-  <strong>MathLab — comprendre les mathématiques, construire les méthodes, vérifier les résultats.</strong>
+  <strong>L-math — comprendre les mathématiques, construire les méthodes, vérifier les résultats.</strong>
   <br />Made for learners, educators and curious minds.
 </div>
