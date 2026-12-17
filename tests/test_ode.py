@@ -1,6 +1,6 @@
 import math
 import unittest
-from mathlab.ode import final_value, solve_ivp
+from lmath.ode import final_value, solve_ivp
 
 class TestODE(unittest.TestCase):
     def test_rk4_exponential_decay(self):

@@ -1,5 +1,5 @@
 import unittest
-from mathlab.numerical import differentiate, integrate, polynomial_value
+from lmath.numerical import differentiate, integrate, polynomial_value
 
 
 class TestNumericalCalculus(unittest.TestCase):

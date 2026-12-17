@@ -1,349 +1,248 @@
 <div align="center">
-  <img src="assets/mathlab-cover.png" alt="Visualisation scientifique de MathLab : courbe d'interpolation, points de données, matrice, vecteurs et surface numérique" width="100%" />
+  <img src="assets/l-math-cover.png" alt="Illustration scientifique de L-math" width="100%">
   <h1>L-math</h1>
-  <p><strong>Explore mathematics. Build numerical methods. Verify every result.</strong></p>
-  <p><em>Un laboratoire de calcul mathématique léger, pédagogique et open source.</em></p>
+  <p><strong>Explore mathematics. Compute with care. Understand every result.</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.5.0-2563eb" alt="Version 0.5.0" />
-    <img src="https://img.shields.io/badge/Python-3.8%2B-3776AB" alt="Python 3.8 ou supérieur" />
-    <img src="https://img.shields.io/badge/dependencies-none-16a34a" alt="Aucune dépendance externe" />
-    <img src="https://img.shields.io/badge/license-MIT-64748b" alt="Licence MIT" />
+    <img alt="Version" src="https://img.shields.io/badge/version-0.7.0-2563eb">
+    <img alt="Python" src="https://img.shields.io/badge/Python-3.8%2B-3776AB">
+    <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e">
+    <img alt="Dependencies" src="https://img.shields.io/badge/runtime%20dependencies-none-8b5cf6">
   </p>
+  <p><em>A lightweight, open-source laboratory for numerical mathematics, probability and statistics.</em></p>
 </div>
 
-**L-math** est un petit environnement de calcul scientifique en ligne de commande. Il rassemble des méthodes de mathématiques appliquées dans un logiciel simple à installer, sans NumPy, SciPy ni dépendance Python externe.
+**L-math** est un outil Python libre destiné aux étudiants, enseignants, autodidactes et développeurs qui souhaitent expérimenter les mathématiques appliquées avec des méthodes transparentes et vérifiables. Le projet réunit algèbre linéaire, méthodes spectrales, approximation, calcul numérique, équations différentielles et, depuis cette version, probabilités et statistiques.
 
-Il s'adresse aux étudiants, enseignants, autodidactes et curieux qui souhaitent **résoudre des problèmes, expérimenter des algorithmes et comprendre les méthodes numériques** sans installer une pile scientifique volumineuse.
-
-> **À savoir :** L-math est un projet pédagogique en développement. Il est utile pour apprendre et expérimenter, mais ne remplace pas les bibliothèques scientifiques éprouvées pour les calculs de production, critiques ou de très grande dimension.
-
-## Sommaire
-
-- [Pourquoi utiliser L-math ?](#pourquoi-utiliser-mathlab-)
-- [Fonctionnalités](#fonctionnalités)
-- [Installation](#installation)
-- [Premiers calculs](#premiers-calculs)
-- [Utiliser ses propres données](#utiliser-ses-propres-données)
-- [Référence des commandes](#référence-des-commandes)
-- [Précision et limites](#précision-et-limites)
-- [Tests](#tests)
-- [Documentation](#documentation)
-- [Contribuer](#contribuer)
-- [Licence](#licence)
+> **Nouveau dans v0.7.0 :** le projet adopte le nom **L-math** et ajoute les statistiques descriptives, quelques lois usuelles, un intervalle de confiance normal et une intégration Monte-Carlo reproductible.
 
 ## Pourquoi utiliser L-math ?
 
-- **Simple :** Python 3.8+ suffit ; aucune bibliothèque externe à installer.
-- **Léger :** conçu pour fonctionner sur Linux, Ubuntu et Termux, y compris sur Android ARM 32 bits.
-- **Pédagogique :** les méthodes sont implémentées de façon lisible et accompagnées de leurs fondements mathématiques.
-- **Vérifiable :** les fonctionnalités sont accompagnées de tests et d'exemples reproductibles.
-- **Évolutif :** le projet s'enrichit progressivement, tout en conservant les modules précédents.
+- **Léger :** le cœur du projet repose sur la bibliothèque standard de Python.
+- **Pédagogique :** les méthodes sont documentées et les formules sont explicitées.
+- **Vérifiable :** des tests unitaires accompagnent les algorithmes.
+- **Utilisable en terminal ou en Python :** choisissez une commande rapide ou appelez directement les fonctions.
+- **Portable :** conçu pour Linux, Windows, macOS et Termux/Android avec Python compatible.
 
-## Fonctionnalités
+L-math est un projet éducatif et expérimental. Il ne remplace pas un logiciel scientifique spécialisé pour les calculs industriels ou les problèmes numériques critiques.
 
-| Domaine | Ce que vous pouvez faire |
-|---|---|
-| Algèbre linéaire | Opérations matricielles, résolution de systèmes par Gauss |
-| Factorisation LU | Factoriser une matrice, résoudre des systèmes et calculer un déterminant |
-| Méthodes spectrales | Approcher la valeur propre dominante ou une valeur propre proche d'un décalage |
-| Interpolation | Évaluer un interpolant par Lagrange ou Newton |
-| Moindres carrés | Ajuster un polynôme aux données par factorisation QR |
-| Dérivation numérique | Approximer les dérivées première et seconde par différences finies |
-| Intégration numérique | Calculer une approximation par rectangles, point milieu, trapèzes ou Simpson |
-| Équations différentielles | Euler explicite, Heun, Runge–Kutta classique RK4 |
-
-## Installation
+## Démarrage en 2 minutes
 
 ### Prérequis
 
 - Python **3.8 ou supérieur**.
-- Aucun paquet Python externe.
-- Environnements ciblés : Ubuntu, Linux et Termux sur Android (ARM 32 bits inclus).
+- Aucun paquet Python externe requis pour les fonctionnalités fournies.
+- Un terminal (Linux, macOS, Windows ou Termux).
 
-### Option A — Télécharger l'archive
+### Télécharger
 
-Téléchargez l'archive de la version souhaitée depuis la section **Releases** du dépôt GitHub, extrayez-la, puis ouvrez un terminal dans le dossier `MathLab-v0.5.0`.
-
-### Option B — Cloner le dépôt
+Clonez le dépôt (remplacez l'URL par celle de votre fork ou dépôt) :
 
 ```bash
-git clone <URL_DU_DEPOT_GITHUB>
-cd MathLab
+git clone https://github.com/<YOUR-USERNAME>/L-math.git
+cd L-math
 ```
 
-Remplacez `<URL_DU_DEPOT_GITHUB>` par l'adresse GitHub du dépôt.
+Vous pouvez aussi télécharger l'archive ZIP d'une release, l'extraire, puis entrer dans le dossier `L-math-v0.7.0`.
 
-### Ubuntu / Linux
-
-```bash
-sudo apt update
-sudo apt install python3
-python3 --version
-```
-
-### Termux (Android)
+### Vérifier et lancer
 
 ```bash
-pkg update
-pkg install python git
 python --version
+python -m lmath --version
+python -m lmath --help
+python -m lmath demo
 ```
 
-MathLab n'a pas besoin d'être compilé et ne nécessite pas de connexion Internet après son installation.
+Aucune installation `pip install` n'est nécessaire pour lancer les commandes depuis la racine du projet.
 
-## Premiers calculs
+## Nouveautés : probabilités et statistiques
 
-Toutes les commandes suivantes s'exécutent depuis le dossier racine du projet.
+### 1. Statistiques descriptives
 
-### 1. Afficher l'aide
+Préparez un fichier JSON contenant une liste `data` :
+
+```json
+{
+  "data": [12.4, 13.1, 11.8, 14.0, 12.7, 13.5, 12.9, 13.2]
+}
+```
+
+Puis exécutez :
 
 ```bash
-python -m mathlab --help
-python -m mathlab --version
+python -m lmath stats examples/sample_data.json
 ```
 
-### 2. Résoudre un système linéaire
+La commande affiche l'effectif, la moyenne, la médiane, les valeurs minimale et maximale, la variance empirique corrigée et l'écart-type empirique. Elle fournit aussi un intervalle de confiance normal bilatéral à 95 % par défaut.
+
+Pour choisir un autre niveau de confiance :
 
 ```bash
-python -m mathlab solve examples/system_3x3.json --method gauss
+python -m lmath stats examples/sample_data.json --confidence 0.99
 ```
 
-Pour utiliser la factorisation LU :
-
-```bash
-python -m mathlab solve examples/system_3x3.json --method lu
-```
-
-### 3. Calculer un déterminant
-
-```bash
-python -m mathlab determinant examples/matrix_3x3.json
-```
-
-### 4. Approcher une valeur propre
-
-```bash
-python -m mathlab eigen examples/diagonal_3x3.json --method power
-```
-
-### 5. Interpoler des données
-
-```bash
-python -m mathlab interpolate examples/interpolation.json --method newton --at 1.5
-```
-
-### 6. Ajuster une courbe par moindres carrés
-
-```bash
-python -m mathlab fit examples/measurements.json --degree 1 --at 2.5
-```
-
-### 7. Dériver un polynôme numériquement
-
-L'exemple fourni représente `p(x) = 1 - 2x + x³`.
-
-```bash
-python -m mathlab differentiate examples/polynomial.json --at 2 --method central --step 0.0001
-```
-
-Pour calculer la dérivée seconde :
-
-```bash
-python -m mathlab differentiate examples/polynomial.json --at 2 --order 2 --step 0.001
-```
-
-### 8. Intégrer un polynôme
-
-Calculer l'intégrale sur `[0, 2]` par Simpson :
-
-```bash
-python -m mathlab integrate examples/polynomial.json --a 0 --b 2 --n 100 --method simpson
-```
-
-Comparer avec la méthode des trapèzes :
-
-```bash
-python -m mathlab integrate examples/polynomial.json --a 0 --b 2 --n 100 --method trapezoid
-```
-### 9. Résoudre une équation différentielle
-
-Le module EDO traite le problème scalaire
-
-\[
-y'=f(t,y),\qquad y(t_0)=y_0.
-\]
-
-Les méthodes ont les ordres globaux théoriques suivants, sous les hypothèses usuelles de régularité :
-
-| Méthode | Ordre global | Caractéristique |
-|---|---:|---|
-| Euler explicite | 1 | Simple, mais moins précis à pas égal |
-| Heun | 2 | Moyenne une pente initiale et une pente prédite |
-| RK4 | 4 | Bonne précision pour de nombreux problèmes non raides |
-
-### Utilisation depuis Python
+### 2. Lois de probabilité depuis Python
 
 ```python
-from mathlab import solve_ivp
+from lmath import normal_pdf, normal_cdf, binomial_pmf, poisson_pmf
 
-# y' = -y, y(0) = 1
-rhs = lambda t, y: -y
-times, values = solve_ivp(
-    rhs,
-    t0=0.0,
-    y0=1.0,
-    t_end=1.0,
-    steps=100,
-    method="rk4",
+print(normal_pdf(0.0))          # densité N(0, 1) en 0
+print(normal_cdf(1.96))         # P(Z <= 1.96)
+print(binomial_pmf(2, 4, 0.5))  # P(X = 2), X ~ Bin(4, 0.5)
+print(poisson_pmf(3, 2.0))     # P(X = 3), X ~ Pois(2)
+```
+
+### 3. Intégration par Monte-Carlo
+
+Pour approximer \(\int_0^1 x^2\,dx = 1/3\), lancez :
+
+```bash
+python -m lmath monte-carlo examples/monte_carlo_polynomial.json \
+  --a 0 --b 1 --samples 50000 --seed 42
+```
+
+Le résultat contient une estimation et une erreur-type estimée. L'option `--seed` rend l'expérience reproductible : mêmes paramètres et même graine donnent la même suite pseudo-aléatoire.
+
+## Fonctionnalités disponibles
+
+| Domaine | Outils |
+|---|---|
+| Algèbre linéaire | Élimination de Gauss, factorisation LU avec pivotement, déterminant |
+| Méthodes spectrales | Méthode de la puissance, puissance inverse avec décalage |
+| Approximation | Interpolation de Lagrange et Newton, moindres carrés |
+| Calcul numérique | Différences finies, rectangles, point milieu, trapèzes, Simpson |
+| Équations différentielles | Euler explicite, Heun, Runge–Kutta classique d'ordre 4 |
+| Statistiques | Moyenne, médiane, variance, écart-type, résumé statistique, IC normal |
+| Probabilités | Densité et fonction de répartition normale, masses binomiale et Poisson |
+| Simulation | Estimation d'intégrale par Monte-Carlo avec graine contrôlable |
+
+## Autres exemples en ligne de commande
+
+```bash
+# Résoudre un système linéaire par LU
+python -m lmath solve examples/system_3x3.json --method lu
+
+# Calculer un déterminant
+python -m lmath determinant examples/matrix_3x3.json
+
+# Approximer une valeur propre dominante
+python -m lmath eigen examples/diagonal_3x3.json --method power
+
+# Interpoler avec Newton
+python -m lmath interpolate examples/interpolation.json --method newton --at 1.5
+
+# Ajuster un polynôme aux données
+python -m lmath fit examples/measurements.json --degree 1
+
+# Dériver et intégrer numériquement
+python -m lmath differentiate examples/polynomial.json --at 2 --method central
+python -m lmath integrate examples/polynomial.json --a 0 --b 2 --n 100 --method simpson
+
+# Résoudre une EDO avec RK4
+python -m lmath ode examples/ode_decay.json --method rk4 --steps 100
+```
+
+Toutes les options sont consultables avec `python -m lmath <commande> --help`.
+
+## Utiliser L-math comme bibliothèque
+
+```python
+from lmath import describe, confidence_interval_mean, monte_carlo_integral
+
+measurements = [12.4, 13.1, 11.8, 14.0, 12.7]
+print(describe(measurements))
+print(confidence_interval_mean(measurements, confidence=0.95))
+
+estimate, standard_error = monte_carlo_integral(
+    lambda x: x * x, 0.0, 1.0, samples=100_000, seed=42
 )
-
-print("Approximation de y(1) :", values[-1])
+print(estimate, standard_error)
 ```
 
-`solve_ivp` renvoie deux listes de même longueur : les instants et les valeurs calculées. Les méthodes acceptées sont `euler`, `heun` et `rk4`. L'intégration dans le sens inverse du temps est possible en choisissant `t_end < t0`.
+## Vérifier l'installation
 
-### Format d'un problème EDO pour la CLI
-
-Le fichier `examples/ode_decay.json` utilise le modèle linéaire homogène `y' = rate*y` :
-
-```json
-{
-  "equation": "linear_homogeneous",
-  "rate": -1.0,
-  "t0": 0.0,
-  "y0": 1.0,
-  "t_end": 1.0,
-  "exact": 0.36787944117144233
-}
-```
-
-La commande CLI de cette version prend en charge ce modèle pédagogique précis. Pour toute fonction `f(t,y)` plus générale, utilisez l'API Python `solve_ivp`.
-
-## Utiliser ses propres données
-
-Les fichiers d'entrée sont au format JSON. Pour la dérivation et l'intégration, créez par exemple `mon_polynome.json` :
-
-```json
-{
-  "description": "p(x) = 2 - 3x + 4x^2",
-  "coefficients": [2, -3, 4]
-}
-```
-
-Les coefficients sont rangés par puissances croissantes : `[c0, c1, c2]` représente `c0 + c1*x + c2*x²`.
-
-Utilisez ensuite ce fichier dans les commandes :
-
-```bash
-python -m mathlab differentiate mon_polynome.json --at 1 --method central
-python -m mathlab integrate mon_polynome.json --a 0 --b 3 --n 100 --method simpson
-```
-
-Pour les autres modules, consultez les exemples présents dans `examples/` : systèmes linéaires, matrices, valeurs propres, interpolation et mesures.
-
-## Référence des commandes
-
-| Commande | Rôle | Paramètres principaux |
-|---|---|---|
-| `solve` | Résoudre `Ax=b` | `--method gauss\|lu` |
-| `lu` | Afficher `PA=LU` | fichier contenant `A` |
-| `determinant` | Calculer `det(A)` | fichier contenant `A` |
-| `eigen` | Approximer une valeur propre | `--method`, `--shift`, `--tol`, `--max-iter` |
-| `interpolate` | Évaluer l'interpolant | `--method lagrange\|newton`, `--at` |
-| `fit` | Ajuster un polynôme | `--degree`, `--at` |
-| `differentiate` | Dériver numériquement | `--at`, `--step`, `--method`, `--order` |
-| `integrate` | Intégrer numériquement | `--a`, `--b`, `--n`, `--method` |
-
-Méthodes de dérivation : `forward`, `backward`, `central`. Méthodes d'intégration : `left`, `right`, `midpoint`, `trapezoid`, `simpson`.
-
-## Précision et limites
-
-Les calculs reposent sur les nombres flottants Python (`float`, généralement en double précision). Quelques précautions :
-
-- Un pas `h` trop grand augmente l'erreur de troncature ; un pas trop petit peut amplifier les erreurs d'arrondi.
-- Les formules centrées sont généralement plus précises que les formules progressives ou rétrogrades, à pas comparable et loin des problèmes de régularité.
-- Simpson exige un nombre **pair** de sous-intervalles.
-- Les méthodes composites supposent que la fonction est suffisamment régulière sur l'intervalle pour atteindre leurs ordres de convergence théoriques.
-- Les algorithmes sont conçus pour l'apprentissage et les problèmes de taille modeste. Vérifiez les résultats sur les cas sensibles ou mal conditionnés.
-
-La CLI accepte volontairement des **coefficients polynomiaux** pour ces nouveaux calculs : elle n'exécute pas de fonction Python arbitraire fournie dans un JSON.
-
-### Premier essai
-
-```bash
-python --version
-python -m mathlab --version
-python -m mathlab demo
-```
-
-### Résoudre une EDO en une commande
-
-L'exemple fourni correspond à la décroissance exponentielle :
-
-\[
-y'(t)=-y(t),\qquad y(0)=1,\qquad y(1)=e^{-1}.
-\]
-
-```bash
-python -m mathlab ode examples/ode_decay.json --method rk4 --steps 10
-```
-
-Comparer les trois méthodes :
-
-```bash
-python -m mathlab ode examples/ode_decay.json --method euler --steps 10
-python -m mathlab ode examples/ode_decay.json --method heun  --steps 10
-python -m mathlab ode examples/ode_decay.json --method rk4   --steps 10
-```
-
-La sortie affiche l'approximation finale, la valeur exacte de référence si elle est fournie dans le fichier JSON, l'erreur absolue et quelques points de la trajectoire.
-
-## Tests
-
-Depuis la racine du projet :
+Depuis le dossier racine :
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Pour lancer les benchmarks :
+Les benchmarks sont facultatifs :
 
 ```bash
-python benchmarks/bench_methods.py
-python benchmarks/bench_spectral.py
-python benchmarks/bench_approximation.py
-python benchmarks/bench_numerical.py
+python benchmarks/bench_statistics.py
 python benchmarks/bench_ode.py
 ```
 
-Les temps dépendent du matériel et de la version de Python. Les benchmarks sont indicatifs : comparez les méthodes sur la même machine, dans des conditions similaires.
+Les durées dépendent du matériel et de la charge. Elles ne sont pas des garanties de performance ; comparez les méthodes sur une même machine.
 
-## Documentation
+## Arborescence
 
-- `docs/MATHEMATICAL_FOUNDATIONS.md` — algèbre linéaire et méthodes spectrales.
-- `docs/APPROXIMATION.md` — interpolation et moindres carrés.
-- `docs/NUMERICAL_CALCULUS.md` — dérivation, quadrature et ordres d'erreur.
-- `docs/ARCHITECTURE.md` — organisation technique du projet.
-- `docs/ROADMAP.md` — prochaines étapes.
+```text
+L-math/
+├── assets/       # Illustration du projet
+├── benchmarks/  # Expériences de performance
+├── docs/         # Fondements mathématiques et architecture
+├── examples/     # Fichiers d'entrée prêts à l'emploi
+├── lmath/        # Bibliothèque Python et interface CLI
+├── tests/        # Tests unitaires
+├── CHANGELOG.md
+├── LICENSE
+└── README.md
+```
+
+## Migration depuis MathLab
+
+À partir de v0.7.0, le nom du projet et le nom du module Python deviennent **L-math** :
+
+| Ancien usage | Nouvel usage |
+|---|---|
+| `python -m mathlab ...` | `python -m lmath ...` |
+| `from mathlab import ...` | `from lmath import ...` |
+| Dossier `mathlab/` | Dossier `lmath/` |
+| Dépôt `MathLab` | Dépôt `L-math` |
+
+Cette migration change le nom du module importable. Les anciennes instructions `mathlab` ne fonctionneront donc plus telles quelles. Les méthodes et fonctionnalités antérieures sont conservées dans la mesure du possible.
+
+## Compatibilité et limites connues
+
+- Les calculs reposent sur les nombres flottants Python : les erreurs d'arrondi restent possibles.
+- L'intervalle de confiance fourni utilise l'approximation normale. Lorsque l'écart-type de la population est inconnu, il remplace celui-ci par l'écart-type empirique et n'utilise pas la loi de Student ; prudence pour les petits échantillons.
+- Les distributions implémentées sont des fonctions de masse/densité et de répartition ciblées, pas un moteur général de lois statistiques.
+- Monte-Carlo fournit une estimation stochastique et une erreur-type estimée, pas une borne déterministe de l'erreur.
+- Le solveur d'EDO est scalaire, à pas fixe et explicite ; il n'est pas adapté à tous les systèmes raides.
+- Le module reste volontairement léger et ne vise pas à remplacer NumPy, SciPy, R ou un environnement de calcul formel.
 
 ## Contribuer
 
-Les contributions sont les bienvenues : signalement d'un bug, proposition d'exemple, amélioration de documentation, test supplémentaire ou nouvelle méthode numérique.
+Les contributions sont les bienvenues : correction de bugs, nouveaux exemples, documentation, tests ou méthodes numériques. Avant une proposition de modification :
 
-1. Décrivez le problème ou le besoin rencontré.
-2. Expliquez la méthode mathématique envisagée et ses hypothèses.
-3. Ajoutez des tests reproductibles.
-4. Exécutez la suite complète avant de proposer votre modification.
+1. Créez une branche dédiée.
+2. Ajoutez un test pour tout nouveau comportement.
+3. Exécutez `python -m unittest discover -s tests -v`.
+4. Documentez les hypothèses mathématiques et les limites numériques.
+5. Ouvrez une Pull Request décrivant le changement et sa validation.
 
-Pour signaler un problème, ouvrez une *Issue* dans le dépôt GitHub du projet.
+## Roadmap
+
+- [x] v0.1 — Fondations et systèmes linéaires
+- [x] v0.2 — Factorisation LU
+- [x] v0.3 — Méthodes spectrales
+- [x] v0.4 — Interpolation et moindres carrés
+- [x] v0.5 — Calcul différentiel et intégral numérique
+- [x] v0.6 — Équations différentielles ordinaires
+- [x] v0.7 — Probabilités, statistiques et Monte-Carlo
+- [ ] v0.8 — Optimisation numérique
+- [ ] v0.9 — Simulation scientifique
+- [ ] v1.0 — Stabilisation de l'API et corpus de validation
+- [ ] v2.x — Extensions C/C++ après mesures de performance
 
 ## Licence
 
-L-math est distribué sous licence **MIT**. Consultez le fichier [`LICENSE`](LICENSE).
+L-math est distribué sous licence MIT. Consultez le fichier [`LICENSE`](LICENSE).
 
 ---
 
 <div align="center">
-  <strong>L-math — comprendre les mathématiques, construire les méthodes, vérifier les résultats.</strong>
-  <br />Made for learners, educators and curious minds.
+  <sub>Built for learning, experimentation and reproducible numerical work.</sub>
 </div>

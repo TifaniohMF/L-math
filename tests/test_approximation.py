@@ -1,7 +1,7 @@
 import unittest
-from mathlab.approximation import (lagrange_evaluate, newton_coefficients,
+from lmath.approximation import (lagrange_evaluate, newton_coefficients,
     newton_evaluate, polynomial_least_squares, polynomial_evaluate)
-from mathlab.errors import DimensionError, SingularMatrixError
+from lmath.errors import DimensionError, SingularMatrixError
 
 class ApproximationTests(unittest.TestCase):
     def setUp(self):

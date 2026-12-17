@@ -4,7 +4,7 @@ import time
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from mathlab.ode import final_value
+from lmath.ode import final_value
 
 exact = math.e
 rhs = lambda t, y: y

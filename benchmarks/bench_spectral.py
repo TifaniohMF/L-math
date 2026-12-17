@@ -3,7 +3,7 @@ import time
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from mathlab.spectral import power_iteration, inverse_power_iteration
+from lmath.spectral import power_iteration, inverse_power_iteration
 
 A = [[2.0, 0.0, 0.0], [0.0, 5.0, 0.0], [0.0, 0.0, 9.0]]
 for name, method in (("puissance", power_iteration), ("puissance inverse", inverse_power_iteration)):

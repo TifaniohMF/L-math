@@ -1,6 +1,6 @@
 # Équations différentielles ordinaires
 
-MathLab résout les problèmes à valeur initiale scalaires
+L-math résout les problèmes à valeur initiale scalaires
 \[
  y'(t)=f(t,y(t)),\qquad y(t_0)=y_0.
 \]
@@ -28,7 +28,7 @@ Pour \(y'=-y\), \(y(0)=1\), la solution exacte est \(y(t)=e^{-t}\).
 la valeur numérique à cette référence :
 
 ```bash
-python -m mathlab ode examples/ode_decay.json --method rk4 --steps 10
+python -m lmath ode examples/ode_decay.json --method rk4 --steps 10
 ```
 
 Les méthodes explicites ne sont pas universellement stables. Pour les problèmes

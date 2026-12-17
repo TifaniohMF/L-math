@@ -1,4 +1,4 @@
-# Feuille de route MathLab
+# Feuille de route L-math
 
 - v0.1.0 : opérations matricielles et élimination de Gauss.
 - v0.2.0 : factorisation LU avec pivotement partiel.

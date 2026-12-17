@@ -3,7 +3,7 @@ import random
 import statistics
 import time
 
-from mathlab.linalg import solve, residual_norm
+from lmath.linalg import solve, residual_norm
 
 
 def make_diagonally_dominant_system(n, seed=1234):
@@ -22,7 +22,7 @@ def make_diagonally_dominant_system(n, seed=1234):
 
 
 def main():
-    print("MathLab benchmark — temps indicatifs")
+    print("L-math benchmark — temps indicatifs")
     for n in (10, 20, 40, 60):
         A, b = make_diagonally_dominant_system(n)
         durations = []
