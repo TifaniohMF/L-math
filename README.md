@@ -38,7 +38,7 @@ L-math est un projet éducatif et expérimental. Il ne remplace pas un logiciel 
 Clonez le dépôt (remplacez l'URL par celle de votre fork ou dépôt) :
 
 ```bash
-git clone https://github.com/<YOUR-USERNAME>/L-math.git
+git clone https://github.com/TifaniohMF/L-math.git
 cd L-math
 ```
 
