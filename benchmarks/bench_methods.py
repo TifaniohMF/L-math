@@ -1,7 +1,7 @@
 """Comparaison indicative Gauss/LU, sans dépendance externe."""
 import os, sys, random, statistics, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from mathlab.linalg import lu_factor,lu_solve,solve,residual_norm
+from lmath.linalg import lu_factor,lu_solve,solve,residual_norm
 
 def system(n):
     rng=random.Random(2026+n); A=[[rng.uniform(-1,1) for _ in range(n)] for _ in range(n)]
@@ -15,7 +15,7 @@ def measure(fn,repeats=3):
     return statistics.median(ts),result
 
 def main():
-    print("MathLab benchmark — temps indicatifs dépendants du matériel")
+    print("L-math benchmark — temps indicatifs dépendants du matériel")
     for n in (10,20,40,60):
         A,b=system(n); tg,xg=measure(lambda:solve(A,b)); tlu,xlu=measure(lambda:lu_solve(*lu_factor(A),b))
         L,U,p=lu_factor(A); tr,xr=measure(lambda:lu_solve(L,U,p,b))

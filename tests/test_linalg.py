@@ -1,11 +1,11 @@
 import unittest
-from mathlab.errors import DimensionError,SingularMatrixError
-from mathlab.linalg import add_matrices,determinant,lu_factor,lu_solve,matvec,matrix_multiply,residual_norm,solve
+from lmath.errors import DimensionError,SingularMatrixError
+from lmath.linalg import add_matrices,determinant,lu_factor,lu_solve,matvec,matrix_multiply,residual_norm,solve
 
 def close(A,B,tol=1e-10):
     return len(A)==len(B) and all(len(A[i])==len(B[i]) and all(abs(A[i][j]-B[i][j])<=tol for j in range(len(A[i]))) for i in range(len(A)))
 
-class TestMathLab(unittest.TestCase):
+class TestLinearAlgebra(unittest.TestCase):
     def test_add(self): self.assertEqual(add_matrices([[1,2]],[[3,4]]),[[4.,6.]])
     def test_product(self): self.assertEqual(matrix_multiply([[1,2],[3,4]],[[2],[1]]),[[4.],[10.]])
     def test_matvec(self): self.assertEqual(matvec([[2,1],[1,3]],[1,2]),[4.,7.])

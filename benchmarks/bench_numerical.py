@@ -1,6 +1,6 @@
 """Benchmark indicatif des méthodes de quadrature composite."""
 import time
-from mathlab.numerical import integrate
+from lmath.numerical import integrate
 
 COEFF = [0.0, 0.0, 0.0, 1.0]  # f(x)=x^3 ; intégrale sur [0,1] = 1/4
 METHODS = ("left", "right", "midpoint", "trapezoid", "simpson")

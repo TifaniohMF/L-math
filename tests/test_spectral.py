@@ -1,6 +1,6 @@
 import unittest
-from mathlab.spectral import power_iteration, inverse_power_iteration, rayleigh_quotient, eigen_residual
-from mathlab.errors import DimensionError
+from lmath.spectral import power_iteration, inverse_power_iteration, rayleigh_quotient, eigen_residual
+from lmath.errors import DimensionError
 
 class SpectralTests(unittest.TestCase):
     def test_power_diagonal(self):

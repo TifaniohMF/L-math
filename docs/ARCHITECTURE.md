@@ -1,13 +1,13 @@
 # Architecture du projet
 
-MathLab est organisé en modules Python indépendants, sans dépendance scientifique externe.
+L-math est organisé en modules Python indépendants, sans dépendance scientifique externe.
 
-- `mathlab/linalg.py` : algèbre linéaire et factorisation LU.
-- `mathlab/spectral.py` : itérations de puissance et puissance inverse.
-- `mathlab/approximation.py` : interpolation et moindres carrés.
-- `mathlab/numerical.py` : dérivation et quadrature numériques.
-- `mathlab/cli.py` : interface en ligne de commande et lecture JSON.
-- `mathlab/errors.py` : exceptions du projet.
+- `lmath/linalg.py` : algèbre linéaire et factorisation LU.
+- `lmath/spectral.py` : itérations de puissance et puissance inverse.
+- `lmath/approximation.py` : interpolation et moindres carrés.
+- `lmath/numerical.py` : dérivation et quadrature numériques.
+- `lmath/cli.py` : interface en ligne de commande et lecture JSON.
+- `lmath/errors.py` : exceptions du projet.
 - `tests/` : tests unitaires de non-régression et des méthodes nouvelles.
 - `examples/` : données JSON utilisables directement.
 - `benchmarks/` : scripts de mesures indicatives.

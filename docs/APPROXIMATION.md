@@ -36,7 +36,7 @@ Pour ajuster un polynôme de degré \(d\), on construit la matrice de conception
 V_{ij}=x_i^j,\quad 0\le i<m,\quad 0\le j\le d.
 \]
 
-On cherche \(c\) minimisant \(\|Vc-y\|_2\). MathLab utilise une factorisation QR par Gram-Schmidt modifié avec une seconde passe d'orthogonalisation, puis résout \(Rc=Q^Ty\). Cette approche évite de former les équations normales \(V^TVc=V^Ty\), qui élèvent le conditionnement au carré.
+On cherche \(c\) minimisant \(\|Vc-y\|_2\). L-math utilise une factorisation QR par Gram-Schmidt modifié avec une seconde passe d'orthogonalisation, puis résout \(Rc=Q^Ty\). Cette approche évite de former les équations normales \(V^TVc=V^Ty\), qui élèvent le conditionnement au carré.
 
 Les coefficients renvoyés sont en puissances croissantes : \(p(x)=c_0+c_1x+\cdots+c_dx^d\). La fonction renvoie aussi la norme euclidienne des résidus.
 

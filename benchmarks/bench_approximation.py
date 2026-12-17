@@ -3,7 +3,7 @@ import time
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from mathlab.approximation import lagrange_evaluate, newton_coefficients, newton_evaluate, polynomial_least_squares
+from lmath.approximation import lagrange_evaluate, newton_coefficients, newton_evaluate, polynomial_least_squares
 
 
 def timed(label, function):
@@ -18,7 +18,7 @@ def main():
     xs = [i / 10.0 for i in range(21)]
     ys = [1.0 + 2.0 * x - 0.5 * x * x + 0.02 * ((i % 3) - 1) for i, x in enumerate(xs)]
     target = 0.73
-    print("MathLab — benchmark approximation (temps dépendants du matériel)")
+    print("L-math — benchmark approximation (temps dépendants du matériel)")
     timed("Lagrange, une évaluation", lambda: lagrange_evaluate(xs, ys, target))
     coeff = timed("Newton, construction", lambda: newton_coefficients(xs, ys))
     timed("Newton, une évaluation", lambda: newton_evaluate(xs, ys, target))
