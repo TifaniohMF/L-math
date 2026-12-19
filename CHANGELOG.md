@@ -1,24 +1,18 @@
 # Changelog
 
-## [0.7.0] - 2026-12-17
+## [0.8.0] - 2026-12-19
 
 ### Added
-- Statistiques descriptives : effectif, moyenne, médiane, minimum, maximum, variance et écart-type empiriques.
-- Densité et fonction de répartition de la loi normale.
-- Fonctions de masse des lois binomiale et de Poisson.
-- Intervalle de confiance normal bilatéral pour une moyenne.
-- Estimation d'intégrale par Monte-Carlo avec graine reproductible et erreur-type estimée.
-- Commandes CLI `stats` et `monte-carlo`.
-- Guide utilisateur README réécrit, exemples, tests et benchmark dédiés.
-
-### Changed
-- Renommage du projet **MathLab** en **L-math**.
-- Renommage du package Python `mathlab` en `lmath`.
-- La commande devient `python -m lmath` et les imports `from lmath import ...`.
+- Module `lmath.optimization`.
+- Évaluation et gradient exact d'une fonction quadratique symétrique.
+- Gradient numérique par différences finies centrées.
+- Descente de gradient avec recherche linéaire d'Armijo.
+- Projection sur contraintes boîte facultatives.
+- Commande CLI `python -m lmath minimize ...` et exemple `quadratic_2d.json`.
+- Tests unitaires et documentation dédiée à l'optimisation.
+- README réécrit comme guide d'accueil et d'utilisation pour les visiteurs du dépôt.
 
 ### Compatibility
-- Les fonctionnalités mathématiques des versions précédentes sont conservées.
-- Le changement du nom du package constitue une rupture de compatibilité pour les imports et commandes historiques.
-
-## [0.6.0]
-- Résolution numérique d'EDO : Euler explicite, Heun et Runge–Kutta classique d'ordre 4.
+- Les noms de package et commandes restent `lmath` / `python -m lmath`.
+- Les modules et fonctionnalités de la v0.7.0 sont conservés.
+- Aucun dépôt Git, branche ou worktree de l'utilisateur n'est modifié par cette archive.

@@ -8,6 +8,7 @@ from .spectral import inverse_power_iteration, power_iteration
 from .numerical import differentiate, integrate
 from .ode import solve_ivp
 from .statistics import describe, confidence_interval_mean, normal_pdf, normal_cdf, binomial_pmf, poisson_pmf, monte_carlo_integral
+from .optimization import quadratic_value, quadratic_gradient, gradient_descent
 
 def load(path):
     with open(path,encoding="utf-8") as f: d=json.load(f)
@@ -15,7 +16,7 @@ def load(path):
     return d
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(prog="lmath",description="Calcul mathématique")
+    parser=argparse.ArgumentParser(prog="lmath",description="L-math — laboratoire de mathématiques numériques")
     parser.add_argument("--version",action="version",version=__version__); sub=parser.add_subparsers(dest="cmd")
     p=sub.add_parser("solve"); p.add_argument("file"); p.add_argument("--method",choices=("gauss","lu"),default="gauss")
     p=sub.add_parser("lu"); p.add_argument("file")
@@ -39,6 +40,10 @@ def main(argv=None):
     p=sub.add_parser("monte-carlo", help="Estimer une intégrale par Monte-Carlo")
     p.add_argument("file"); p.add_argument("--a",type=float,required=True); p.add_argument("--b",type=float,required=True)
     p.add_argument("--samples",type=int,default=10000); p.add_argument("--seed",type=int,default=42)
+    p=sub.add_parser("minimize", help="Minimiser une fonction quadratique par descente de gradient")
+    p.add_argument("file"); p.add_argument("--tol",type=float,default=1e-8)
+    p.add_argument("--max-iter",type=int,default=10000); p.add_argument("--learning-rate",type=float,default=1.0)
+    p.add_argument("--no-line-search",action="store_true")
     sub.add_parser("demo"); a=parser.parse_args(argv)
     try:
         if a.cmd=="solve":
@@ -115,6 +120,25 @@ def main(argv=None):
             print("L-MATH v{} — intégration Monte-Carlo".format(__version__))
             print("Estimation = {:.12g}".format(value)); print("Erreur-type estimée = {:.6e}".format(error))
             print("Échantillons = {}; seed = {}".format(a.samples,a.seed))
+        elif a.cmd=="minimize":
+            d=load(a.file)
+            if d.get("objective") != "quadratic":
+                raise ValueError("Le fichier doit déclarer objective='quadratic'")
+            Q,b,x0=d["Q"],d["b"],d["x0"]; c=float(d.get("c",0.0))
+            bounds=None
+            if "bounds" in d:
+                bounds=(d["bounds"]["lower"],d["bounds"]["upper"])
+            result=gradient_descent(
+                lambda x: quadratic_value(Q,b,x,c),
+                lambda x: quadratic_gradient(Q,b,x), x0,
+                learning_rate=a.learning_rate, tol=a.tol,
+                max_iter=a.max_iter, line_search=not a.no_line_search,
+                bounds=bounds)
+            print("L-MATH v{} — optimisation par descente de gradient".format(__version__))
+            print("Point obtenu =", [round(v,12) for v in result["x"]])
+            print("Valeur objectif = {:.12g}".format(result["value"]))
+            print("Norme du gradient = {:.6e}".format(result["gradient_norm"]))
+            print("Itérations = {}; convergence = {}".format(result["iterations"], result["converged"]))
         elif a.cmd=="demo":
             A,b=[[0.,2.],[1.,1.]],[4.,3.]; L,U,p=lu_factor(A); x=lu_solve(L,U,p,b)
             print("L-MATH v{} — démonstration LU".format(__version__)); print("Permutation:",p); print("Solution:",x); print("det(A):",determinant(A)); print("Résidu:",residual_norm(A,x,b))
