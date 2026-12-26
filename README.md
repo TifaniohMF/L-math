@@ -1,148 +1,149 @@
 <div align="center">
-  <img src="assets/l-math-cover.png" alt="Illustration scientifique de L-math : courbes, matrices, vecteurs et surfaces numériques" width="100%">
+  <img src="assets/l-math-cover.png" alt="Illustration scientifique de L-math" width="100%">
   <h1>L-math</h1>
   <p><strong>Explore mathematics. Compute with care. Understand every result.</strong></p>
   <p>
-    <img alt="Version 0.8.0" src="https://img.shields.io/badge/version-0.8.0-2563eb">
+    <img alt="Version 0.9.0" src="https://img.shields.io/badge/version-0.9.0-2563eb">
     <img alt="Python 3.8+" src="https://img.shields.io/badge/Python-3.8%2B-3776AB">
     <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-22c55e">
     <img alt="No runtime dependencies" src="https://img.shields.io/badge/runtime%20dependencies-none-8b5cf6">
   </p>
-  <p><em>Un laboratoire léger et libre pour explorer les mathématiques numériques, les statistiques et l'optimisation.</em></p>
+  <p><em>Un laboratoire léger de mathématiques appliquées, conçu pour apprendre, expérimenter et vérifier des méthodes numériques.</em></p>
 </div>
 
-**L-math** est une bibliothèque Python open source qui rassemble des méthodes de mathématiques appliquées dans un seul outil simple à installer et à comprendre. Elle s'adresse aux étudiants, enseignants, autodidactes et développeurs qui veulent effectuer des calculs, tester des algorithmes et comprendre comment les résultats sont obtenus.
+**L-math** est une bibliothèque Python open source qui rassemble des méthodes de calcul scientifique dans un seul projet accessible. Elle s'adresse aux étudiants, enseignants, autodidactes et développeurs qui souhaitent effectuer des calculs, comprendre les algorithmes et reproduire des expériences mathématiques.
 
-Pas besoin d'installer NumPy ou SciPy pour commencer : les fonctionnalités principales utilisent uniquement la bibliothèque standard de Python.
+L-math fonctionne avec la bibliothèque standard de Python : aucune installation de NumPy, SciPy ou autre bibliothèque scientifique n'est nécessaire pour les fonctionnalités livrées. Le projet privilégie la lisibilité, les tests et l'explication des méthodes plutôt que la performance d'un logiciel scientifique industriel.
 
-> **Nouveauté de la version 0.8.0 :** un module d'optimisation numérique avec descente de gradient, recherche linéaire d'Armijo et contraintes de type boîte, accompagné d'une commande terminal prête à l'emploi.
+> **Nouveauté 0.9.0 :** simulation de la suite logistique et du Jeu de la vie de Conway, avec estimation pédagogique de l'exposant de Lyapunov.
 
 ---
 
 ## Sommaire
 
-- [Pourquoi utiliser L-math ?](#pourquoi-utiliser-l-math-)
-- [Démarrer rapidement](#démarrer-rapidement)
-- [Nouveauté 0.8.0 : optimisation](#nouveauté-080--optimisation-numérique)
+- [À quoi sert L-math ?](#à-quoi-sert-l-math-)
+- [Démarrage en 3 minutes](#démarrage-en-3-minutes)
+- [Nouveautés 0.9.0](#nouveautés-090--simulation-scientifique)
 - [Fonctionnalités](#fonctionnalités)
-- [Exemples d'utilisation](#exemples-dutilisation)
-- [Utiliser L-math depuis Python](#utiliser-l-math-depuis-python)
-- [Installation détaillée](#installation-détaillée)
+- [Exemples de commandes](#exemples-de-commandes)
+- [Utiliser la bibliothèque Python](#utiliser-la-bibliothèque-python)
+- [Installation selon votre système](#installation-selon-votre-système)
 - [Tests et benchmarks](#tests-et-benchmarks)
-- [Structure du projet](#structure-du-projet)
-- [Limites connues](#limites-connues)
+- [Organisation du dépôt](#organisation-du-dépôt)
+- [Limites et précision numérique](#limites-et-précision-numérique)
 - [Contribuer](#contribuer)
 - [Licence et feuille de route](#licence-et-feuille-de-route)
 
-## Pourquoi utiliser L-math ?
+## À quoi sert L-math ?
 
-| Ce que vous cherchez | Ce que propose L-math |
+| Votre besoin | Ce que vous trouverez dans L-math |
 |---|---|
-| Résoudre un problème mathématique | Des fonctions Python et des commandes terminal cohérentes |
-| Comprendre une méthode numérique | Des fondements mathématiques et des explications dans `docs/` |
-| Vérifier un résultat | Des tests unitaires et des calculs de résidus ou d'erreurs lorsque pertinent |
-| Faire des expériences | Des exemples reproductibles et des scripts de benchmark |
-| Travailler sur une machine modeste | Un cœur léger, sans dépendances scientifiques externes |
+| Résoudre des problèmes de calcul | Des fonctions Python et des commandes terminal |
+| Comprendre les algorithmes | Des explications mathématiques dans `docs/` |
+| Vérifier vos résultats | Des tests unitaires, résidus et mesures d'erreur |
+| Expérimenter des modèles | Des exemples reproductibles dans `examples/` |
+| Travailler sur un appareil modeste | Un projet léger, sans dépendance scientifique externe |
+| Étudier le code | Des modules courts, séparés par domaine mathématique |
 
-L-math privilégie la lisibilité et la pédagogie. Le code est conçu pour être étudié, modifié et étendu. Il ne cherche pas à remplacer les environnements spécialisés comme NumPy, SciPy, R, MATLAB ou un logiciel de calcul formel.
+L-math peut servir de support de cours, de laboratoire personnel ou de base pour des contributions open source. Il ne cherche pas à remplacer NumPy, SciPy, MATLAB, Mathematica ou les logiciels spécialisés de calcul scientifique.
 
-## Démarrer rapidement
+## Démarrage en 3 minutes
 
-### 1. Prérequis
+### Prérequis
 
 - Python **3.8 ou supérieur**.
-- Un terminal sous Linux, macOS, Windows ou Termux/Android.
-- Aucun paquet Python externe requis pour les fonctionnalités incluses.
+- Un terminal (Linux, macOS, Windows ou Termux/Android).
+- Aucun paquet Python externe requis.
 
-### 2. Obtenir le projet
+### 1. Télécharger le projet
 
-Téléchargez l'archive ZIP de la release et extrayez-la, ou clonez votre dépôt :
+Téléchargez l'archive ZIP de la release `v0.9.0` depuis la page Releases de votre dépôt GitHub, puis extrayez-la. Vous pouvez aussi cloner le dépôt :
 
 ```bash
-git clone https://github.com/<VOTRE-COMPTE>/L-math.git
+git clone https://github.com/<VOTRE_COMPTE>/L-math.git
 cd L-math
 ```
 
-Remplacez `<VOTRE-COMPTE>` par le nom réel du compte ou de l'organisation qui héberge le dépôt. Si vous utilisez une archive, entrez dans le dossier extrait `L-math-v0.8.0`.
+Remplacez `<VOTRE_COMPTE>` par le nom du compte ou de l'organisation qui héberge réellement le dépôt.
 
-### 3. Vérifier et lancer
+### 2. Vérifier que L-math démarre
 
 ```bash
 python --version
 python -m lmath --version
 python -m lmath --help
-python -m lmath demo
 ```
 
-Vous venez d'exécuter L-math. Il n'est pas nécessaire d'installer le projet avec `pip` pour utiliser les commandes depuis le dossier racine.
+### 3. Lancer votre première simulation
 
-### 4. Exécuter les tests
+Suite logistique :
 
 ```bash
-python -m unittest discover -s tests -v
+python -m lmath logistic examples/logistic_map.json --steps 12 --discard 100
 ```
 
-Cette commande vérifie les modules et les fonctionnalités livrées avec le projet.
-
-## Nouveauté 0.8.0 : optimisation numérique
-
-L'optimisation consiste à rechercher un point qui minimise une fonction objectif. Dans cette version, L-math propose une descente de gradient pour les fonctions quadratiques de la forme :
-
-\[
- f(x)=\frac12 x^\mathsf{T}Qx+b^\mathsf{T}x+c,
-\]
-
-où `Q` est une matrice symétrique, `b` un vecteur et `c` un réel. Son gradient est :
-
-\[
- \nabla f(x)=Qx+b.
-\]
-
-L'algorithme met à jour le point courant selon une direction opposée au gradient :
-
-\[
- x_{k+1}=x_k-\alpha_k\nabla f(x_k).
-\]
-
-Lorsque la recherche linéaire est activée (par défaut), le pas \(\alpha_k\) est réduit jusqu'à satisfaire une condition de diminution d'Armijo. Des contraintes simples de type boîte, \(\ell_i\leq x_i\leq u_i\), peuvent également être fournies ; la projection maintient alors les itérés dans le domaine autorisé.
-
-### Lancer le nouvel exemple
-
-Un exemple est fourni dans `examples/quadratic_2d.json`. Il correspond à :
-
-\[
- f(x,y)=x^2+2y^2-2x-8y+10,
-\]
-
-dont le minimum global est atteint en \((1,2)\), avec \(f(1,2)=1\).
-
-Lancez :
+Jeu de la vie :
 
 ```bash
-python -m lmath minimize examples/quadratic_2d.json
+python -m lmath life examples/life_blinker.json --generations 4
 ```
 
-La commande affiche le point calculé, la valeur de la fonction, la norme du gradient, le nombre d'itérations et l'indicateur de convergence.
+Si ces commandes affichent les itérations et les grilles, votre installation fonctionne.
 
-Options disponibles :
+## Nouveautés 0.9.0 : simulation scientifique
+
+### Suite logistique
+
+Le modèle logistique est une dynamique discrète définie par :
+
+\[
+x_{n+1}=r x_n(1-x_n), \qquad x_0\in[0,1],\quad r\in[0,4].
+\]
+
+Il permet d'étudier comment le comportement d'une suite dépend du paramètre \(r\) : convergence vers un point fixe, cycles ou comportements chaotiques. Le paramètre `discard` permet d'ignorer une période transitoire avant de retourner les valeurs étudiées.
+
+La fonction `logistic_lyapunov_exponent` fournit une estimation numérique de :
+
+\[
+\lambda \approx \frac{1}{N}\sum_{n=0}^{N-1}
+\log\left|r(1-2x_n)\right|.
+\]
+
+Une valeur négative est généralement associée à une orbite stable ; une valeur positive indique une sensibilité aux conditions initiales. Cette estimation dépend du transitoire et du nombre d'itérations : elle ne constitue pas, à elle seule, une preuve de chaos.
+
+Exécuter l'exemple :
 
 ```bash
-python -m lmath minimize examples/quadratic_2d.json --tol 1e-10
-python -m lmath minimize examples/quadratic_2d.json --max-iter 5000
-python -m lmath minimize examples/quadratic_2d.json --learning-rate 0.5
-python -m lmath minimize examples/quadratic_2d.json --no-line-search
+python -m lmath logistic examples/logistic_map.json --steps 20 --discard 100
 ```
 
-Pour activer les contraintes boîte dans un fichier JSON, ajoutez par exemple :
+Le fichier JSON contient :
 
 ```json
-"bounds": {
-  "lower": [0.0, 0.0],
-  "upper": [0.5, 1.0]
+{
+  "model": "logistic",
+  "x0": 0.2,
+  "r": 3.2
 }
 ```
 
-Les bornes doivent avoir la même dimension que le vecteur initial `x0`.
+### Jeu de la vie de Conway
+
+Le Jeu de la vie est un automate cellulaire où chaque cellule est soit morte (`0`), soit vivante (`1`). Une cellule possède jusqu'à huit voisines. Les règles sont :
+
+1. Une cellule morte devient vivante si elle possède exactement trois voisines vivantes.
+2. Une cellule vivante survit si elle possède deux ou trois voisines vivantes.
+3. Dans les autres cas, la cellule meurt.
+
+L'exemple `life_blinker.json` contient un motif oscillant de période deux :
+
+```bash
+python -m lmath life examples/life_blinker.json --generations 4
+```
+
+Dans le terminal, `#` représente une cellule vivante et `.` une cellule morte. La simulation utilise une grille finie à bords morts.
+
+Les détails mathématiques et les limites sont décrits dans [`docs/SIMULATION.md`](docs/SIMULATION.md).
 
 ## Fonctionnalités
 
@@ -154,115 +155,86 @@ Les bornes doivent avoir la même dimension que le vecteur initial `x0`.
 | Calcul numérique | Différences finies, rectangles, point milieu, trapèzes, Simpson |
 | Équations différentielles | Euler explicite, Heun, Runge–Kutta classique d'ordre 4 |
 | Probabilités et statistiques | Statistiques descriptives, loi normale, loi binomiale, loi de Poisson, intervalle de confiance normal |
-| Simulation | Intégration Monte-Carlo avec graine reproductible |
-| Optimisation | Descente de gradient, recherche Armijo, projection sur contraintes boîte, gradient numérique |
+| Simulation | Intégration Monte-Carlo, suite logistique, exposant de Lyapunov estimé, automate cellulaire de Conway |
+| Optimisation | Descente de gradient, recherche d'Armijo, projection sur contraintes boîte, gradient numérique |
 
-## Exemples d'utilisation
+## Exemples de commandes
 
-Toutes les commandes acceptent `--help` pour afficher leurs paramètres. Les fichiers d'exemple dans `examples/` montrent le format JSON attendu.
-
-### Résoudre un système linéaire
+Toutes les commandes disposent d'une aide dédiée via `--help`.
 
 ```bash
+# Démonstration générale
+python -m lmath demo
+
+# Système linéaire et déterminant
 python -m lmath solve examples/system_3x3.json --method lu
-```
-
-### Calculer un déterminant
-
-```bash
 python -m lmath determinant examples/matrix_3x3.json
-```
 
-### Approximer une valeur propre dominante
-
-```bash
+# Valeur propre dominante
 python -m lmath eigen examples/diagonal_3x3.json --method power
-```
 
-### Interpoler des données
-
-```bash
+# Interpolation et ajustement polynomial
 python -m lmath interpolate examples/interpolation.json --method newton --at 1.5
-```
-
-### Ajuster un polynôme par moindres carrés
-
-```bash
 python -m lmath fit examples/measurements.json --degree 1
-```
 
-### Dériver et intégrer numériquement
-
-```bash
+# Dérivation et intégration
 python -m lmath differentiate examples/polynomial.json --at 2 --method central
 python -m lmath integrate examples/polynomial.json --a 0 --b 2 --n 100 --method simpson
-```
 
-### Résoudre une équation différentielle
-
-```bash
+# Équation différentielle
 python -m lmath ode examples/ode_decay.json --method rk4 --steps 100
-```
 
-### Décrire un échantillon statistique
-
-```bash
+# Statistiques et Monte-Carlo
 python -m lmath stats examples/sample_data.json --confidence 0.95
+python -m lmath monte-carlo examples/monte_carlo_polynomial.json --a 0 --b 1 --samples 50000 --seed 42
+
+# Optimisation
+python -m lmath minimize examples/quadratic_2d.json
+
+# Simulation
+python -m lmath logistic examples/logistic_map.json --steps 20 --discard 100
+python -m lmath life examples/life_blinker.json --generations 4
 ```
 
-### Estimer une intégrale par Monte-Carlo
+## Utiliser la bibliothèque Python
 
-```bash
-python -m lmath monte-carlo examples/monte_carlo_polynomial.json \
-  --a 0 --b 1 --samples 50000 --seed 42
-```
+Les fonctions peuvent être appelées directement depuis vos propres scripts.
 
-## Utiliser L-math depuis Python
-
-Vous pouvez appeler directement les fonctions, sans passer par l'interface terminal.
-
-### Optimisation d'une fonction quadratique
+### Suite logistique
 
 ```python
-from lmath import quadratic_value, quadratic_gradient, gradient_descent
+from lmath import logistic_map, logistic_lyapunov_exponent
 
-Q = [[2.0, 0.0], [0.0, 4.0]]
-b = [-2.0, -8.0]
-c = 10.0
-
-objective = lambda x: quadratic_value(Q, b, x, c)
-gradient = lambda x: quadratic_gradient(Q, b, x)
-
-result = gradient_descent(
-    objective,
-    gradient,
-    x0=[8.0, -3.0],
-    learning_rate=1.0,
-    tol=1e-8,
-    max_iter=10000,
+values = logistic_map(x0=0.2, r=3.2, steps=100, discard=100)
+exponent = logistic_lyapunov_exponent(
+    x0=0.2, r=3.2, steps=1000, discard=100
 )
 
-print("Point trouvé :", result["x"])
-print("Valeur minimale :", result["value"])
-print("Convergence :", result["converged"])
+print("Premières valeurs :", values[:5])
+print("Exposant estimé :", exponent)
 ```
 
-Le dictionnaire résultat contient également `gradient_norm`, `iterations` et `history`, utile pour analyser l'évolution de l'algorithme.
-
-### Gradient par différences finies
-
-Si vous disposez d'une fonction mais pas de son gradient analytique :
+### Jeu de la vie
 
 ```python
-from lmath import numerical_gradient
+from lmath import life_simulate
 
-f = lambda x: x[0] ** 2 + 3.0 * x[1] ** 2
-print(numerical_gradient(f, [2.0, 1.0]))  # proche de [4, 6]
+initial = [
+    [0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0],
+    [0, 0, 1, 0, 0],
+    [0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0],
+]
+
+states = life_simulate(initial, generations=4)
+print("Nombre d'états, état initial compris :", len(states))
+print("État après 4 générations :", states[-1])
 ```
 
-Les différences finies sont une approximation numérique : le choix du pas influence l'erreur d'arrondi et l'erreur de troncature.
+Les principales fonctions publiques sont `logistic_map`, `logistic_lyapunov_exponent`, `life_step` et `life_simulate`.
 
-## Installation détaillée
+## Installation selon votre système
 
 ### Linux / Ubuntu
 
@@ -270,9 +242,10 @@ Les différences finies sont une approximation numérique : le choix du pas infl
 sudo apt update
 sudo apt install python3 git
 
-git clone https://github.com/<VOTRE-COMPTE>/L-math.git
+git clone https://github.com/<VOTRE_COMPTE>/L-math.git
 cd L-math
 python3 -m lmath --help
+python3 -m unittest discover -s tests -v
 ```
 
 ### Termux / Android
@@ -281,17 +254,17 @@ python3 -m lmath --help
 pkg update
 pkg install python git
 
-git clone https://github.com/<VOTRE-COMPTE>/L-math.git
+git clone https://github.com/<VOTRE_COMPTE>/L-math.git
 cd L-math
 python -m lmath --help
 python -m unittest discover -s tests -v
 ```
 
-L-math est volontairement léger pour les appareils modestes. Les temps de calcul dépendront néanmoins de la taille des matrices, du nombre d'échantillons et du matériel utilisé.
+Aucune compilation native n'est nécessaire. Le projet convient aux environnements modestes, mais les performances dépendent de la taille des matrices, des grilles et du nombre d'itérations.
 
 ### Windows
 
-Installez Python 3.8 ou supérieur, téléchargez et extrayez l'archive, puis ouvrez PowerShell dans le dossier du projet :
+Installez Python 3.8 ou supérieur, extrayez l'archive, puis ouvrez PowerShell dans le dossier du projet :
 
 ```powershell
 py -m lmath --help
@@ -300,13 +273,13 @@ py -m unittest discover -s tests -v
 
 ## Tests et benchmarks
 
-Exécuter tous les tests :
+Lancer l'ensemble des tests :
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Exécuter quelques benchmarks ciblés :
+Quelques benchmarks disponibles :
 
 ```bash
 python benchmarks/bench_solve.py
@@ -314,52 +287,50 @@ python benchmarks/bench_ode.py
 python benchmarks/bench_statistics.py
 ```
 
-Les benchmarks sont indicatifs. Pour comparer deux méthodes, utilisez la même machine, la même version de Python, les mêmes données et plusieurs répétitions. Les résultats obtenus sur l'ordinateur de développement ne prédisent pas ceux d'un téléphone.
+Les benchmarks sont indicatifs. Pour une comparaison fiable, utilisez le même appareil, la même version de Python, les mêmes données et plusieurs répétitions. Les temps obtenus sur une machine ne prédisent pas ceux d'un téléphone.
 
-## Structure du projet
+## Organisation du dépôt
 
 ```text
-L-math-v0.8.0/
+L-math/
 ├── assets/          # Illustration du projet
 ├── benchmarks/      # Scripts de mesure
-├── docs/            # Fondements, architecture et notes mathématiques
-├── examples/        # Jeux de données JSON prêts à l'emploi
+├── docs/            # Documentation mathématique et architecture
+├── examples/        # Exemples JSON exécutables
 ├── lmath/           # Bibliothèque Python et interface CLI
 ├── tests/           # Tests unitaires
 ├── CHANGELOG.md     # Historique des versions
 ├── LICENSE          # Licence MIT
-└── README.md        # Guide utilisateur
+└── README.md        # Guide d'accueil et d'utilisation
 ```
 
-## Limites connues
+## Limites et précision numérique
 
-- Les calculs utilisent les nombres flottants Python ; des erreurs d'arrondi sont donc possibles.
-- La méthode d'optimisation proposée dans cette version cible les fonctions quadratiques différentiables. Elle ne constitue pas un solveur universel pour toutes les fonctions non convexes.
-- La convergence de la descente de gradient dépend notamment de la fonction, de son conditionnement, du point initial et des critères d'arrêt. L'indicateur `converged` signale que le critère sur le gradient projeté a été atteint ; il ne certifie pas à lui seul un minimum global.
-- Les contraintes implémentées sont des bornes par coordonnée, pas des contraintes générales d'égalité ou d'inégalité.
-- Le module EDO reste un solveur explicite à pas fixe et ne traite pas automatiquement tous les problèmes raides.
-- Les intervalles de confiance statistiques sont des approximations normales ; pour les petits échantillons, une méthode fondée sur la loi de Student peut être préférable.
-- L-math est un projet pédagogique et expérimental, pas un logiciel certifié pour les applications critiques.
+- Les calculs utilisent les nombres flottants Python : les erreurs d'arrondi sont possibles.
+- L-math est un projet pédagogique et expérimental, pas un logiciel certifié pour des décisions critiques.
+- La méthode d'optimisation actuelle cible les fonctions quadratiques différentiables et des contraintes de type boîte.
+- Les méthodes EDO sont explicites et à pas fixe ; elles ne conviennent pas automatiquement aux problèmes raides.
+- Les intervalles de confiance statistiques sont basés sur une approximation normale.
+- La simulation logistique est déterministe et limitée au domaine \(x_0\in[0,1]\), \(r\in[0,4]\).
+- Le Jeu de la vie utilise une grille finie avec bords morts ; les conditions périodiques ne sont pas encore disponibles.
+
+Les résultats numériques doivent être interprétés avec les hypothèses et les limites de chaque méthode. Les pages de `docs/` détaillent les fondements et les conventions retenues.
 
 ## Contribuer
 
-Les contributions sont les bienvenues : signalement de bugs, amélioration de la documentation, nouveaux exemples, tests ou méthodes numériques.
+Les contributions sont les bienvenues : correction de bugs, tests supplémentaires, documentation, exemples ou nouvelles méthodes.
 
-1. Créez un fork du dépôt.
-2. Créez une branche dédiée à votre modification.
-3. Ajoutez ou adaptez les tests correspondants.
-4. Exécutez `python -m unittest discover -s tests -v`.
-5. Décrivez clairement le changement et les éventuelles limites numériques dans votre pull request.
+1. Forkez le dépôt.
+2. Créez une branche dédiée : `git switch -c feat/ma-fonctionnalite`.
+3. Ajoutez ou adaptez les tests.
+4. Vérifiez le projet : `python -m unittest discover -s tests -v`.
+5. Décrivez clairement les hypothèses mathématiques et les limites de votre contribution.
+6. Ouvrez une Pull Request.
 
-Pour une nouvelle méthode mathématique, merci d'indiquer autant que possible les hypothèses, la formule utilisée, le domaine de validité et une référence ou une justification.
+Avant de proposer un nouvel algorithme, privilégiez une implémentation lisible, une explication mathématique et un test sur un cas connu.
 
 ## Licence et feuille de route
 
-L-math est distribué sous licence **MIT**. Consultez le fichier [`LICENSE`](LICENSE).
+L-math est distribué sous licence **MIT**. Consultez [`LICENSE`](LICENSE) pour les conditions de réutilisation.
 
----
-
-<div align="center">
-  <strong>L-math — apprendre, expérimenter, vérifier.</strong><br>
-  <sub>Si ce projet vous est utile, vous pouvez le partager, signaler un problème ou contribuer à son amélioration.</sub>
-</div>
+Voir [`docs/ROADMAP.md`](docs/ROADMAP.md) pour les prochaines étapes. La cible après cette version est la stabilisation de l'API, l'amélioration de la documentation et l'ajout de tests de référence avant L-math 1.0.0.

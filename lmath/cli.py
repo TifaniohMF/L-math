@@ -9,6 +9,7 @@ from .numerical import differentiate, integrate
 from .ode import solve_ivp
 from .statistics import describe, confidence_interval_mean, normal_pdf, normal_cdf, binomial_pmf, poisson_pmf, monte_carlo_integral
 from .optimization import quadratic_value, quadratic_gradient, gradient_descent
+from .simulation import logistic_map, logistic_lyapunov_exponent, life_simulate
 
 def load(path):
     with open(path,encoding="utf-8") as f: d=json.load(f)
@@ -44,6 +45,11 @@ def main(argv=None):
     p.add_argument("file"); p.add_argument("--tol",type=float,default=1e-8)
     p.add_argument("--max-iter",type=int,default=10000); p.add_argument("--learning-rate",type=float,default=1.0)
     p.add_argument("--no-line-search",action="store_true")
+    p=sub.add_parser("logistic", help="Simuler la suite logistique")
+    p.add_argument("file"); p.add_argument("--steps",type=int,default=20)
+    p.add_argument("--discard",type=int,default=0)
+    p=sub.add_parser("life", help="Simuler le Jeu de la vie de Conway")
+    p.add_argument("file"); p.add_argument("--generations",type=int,default=1)
     sub.add_parser("demo"); a=parser.parse_args(argv)
     try:
         if a.cmd=="solve":
@@ -139,6 +145,30 @@ def main(argv=None):
             print("Valeur objectif = {:.12g}".format(result["value"]))
             print("Norme du gradient = {:.6e}".format(result["gradient_norm"]))
             print("Itérations = {}; convergence = {}".format(result["iterations"], result["converged"]))
+        elif a.cmd=="logistic":
+            d=load(a.file)
+            if d.get("model") != "logistic":
+                raise ValueError("Le fichier doit déclarer model='logistic'")
+            x0=float(d["x0"]); r=float(d["r"])
+            values=logistic_map(x0,r,a.steps,a.discard)
+            exponent=logistic_lyapunov_exponent(x0,r,max(100,a.steps),max(100,a.discard))
+            print("L-MATH v{} — suite logistique".format(__version__))
+            print("Paramètres : x0={}, r={}, itérations={}, transitoire={}".format(x0,r,a.steps,a.discard))
+            for i,value in enumerate(values):
+                print("x[{}] = {:.12g}".format(i+a.discard,value))
+            print("Exposant de Lyapunov estimé = {:.8g}".format(exponent))
+        elif a.cmd=="life":
+            d=load(a.file)
+            if d.get("model") != "life" or "grid" not in d:
+                raise ValueError("Le fichier doit déclarer model='life' et fournir grid")
+            states=life_simulate(d["grid"],a.generations)
+            print("L-MATH v{} — Jeu de la vie de Conway".format(__version__))
+            for generation,grid in enumerate(states):
+                print("Génération {} — cellules vivantes : {}".format(
+                    generation,sum(sum(row) for row in grid)))
+                for row in grid:
+                    print("".join("#" if cell else "." for cell in row))
+                if generation != len(states)-1: print()
         elif a.cmd=="demo":
             A,b=[[0.,2.],[1.,1.]],[4.,3.]; L,U,p=lu_factor(A); x=lu_solve(L,U,p,b)
             print("L-MATH v{} — démonstration LU".format(__version__)); print("Permutation:",p); print("Solution:",x); print("det(A):",determinant(A)); print("Résidu:",residual_norm(A,x,b))

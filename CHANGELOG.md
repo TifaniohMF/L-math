@@ -1,18 +1,17 @@
 # Changelog
 
-## [0.8.0] - 2026-12-19
+## [0.9.0] - 2026-12-26
 
 ### Added
-- Module `lmath.optimization`.
-- Évaluation et gradient exact d'une fonction quadratique symétrique.
-- Gradient numérique par différences finies centrées.
-- Descente de gradient avec recherche linéaire d'Armijo.
-- Projection sur contraintes boîte facultatives.
-- Commande CLI `python -m lmath minimize ...` et exemple `quadratic_2d.json`.
-- Tests unitaires et documentation dédiée à l'optimisation.
-- README réécrit comme guide d'accueil et d'utilisation pour les visiteurs du dépôt.
+- Module `lmath.simulation` pour les systèmes dynamiques discrets.
+- Itération de la suite logistique avec élimination facultative du transitoire.
+- Estimation numérique de l'exposant de Lyapunov de la suite logistique.
+- Automate cellulaire de Conway sur grille finie à bords morts.
+- Commandes CLI `logistic` et `life`.
+- Exemples JSON, tests et documentation `docs/SIMULATION.md`.
+- README réécrit en guide utilisateur avec démarrage rapide, commandes, API, limites et contribution.
 
 ### Compatibility
-- Les noms de package et commandes restent `lmath` / `python -m lmath`.
-- Les modules et fonctionnalités de la v0.7.0 sont conservés.
-- Aucun dépôt Git, branche ou worktree de l'utilisateur n'est modifié par cette archive.
+- Les modules et commandes de la v0.8.0 sont conservés.
+- Python 3.8+ et bibliothèque standard uniquement.
+- Aucun historique Git, branche ou dépôt distant n'est inclus dans l'archive de livraison.
