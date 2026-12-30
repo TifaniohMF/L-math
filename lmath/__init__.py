@@ -1,5 +1,5 @@
 """L-math : laboratoire léger de mathématiques numériques."""
-__version__ = "0.9.0"
+__version__ = "1.0.0"
 from .linalg import add_matrices, determinant, lu_factor, lu_solve, matvec, matrix_multiply, residual_norm, solve
 from .spectral import eigen_residual, inverse_power_iteration, power_iteration, rayleigh_quotient
 from .approximation import lagrange_evaluate, newton_coefficients, newton_evaluate, polynomial_evaluate, polynomial_least_squares
